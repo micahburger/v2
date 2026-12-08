@@ -25,6 +25,20 @@
         }
       })();
     </script>
+    <!-- The reading copy (src/data/reading.ts): the page's words, written
+         into #root at build for crawlers and agents that don't run
+         scripts. main.tsx replaces it as the app starts; this hides it
+         before then, so a visitor with scripts on never sees it, while
+         one without them gets it as the page. The class is set here, in
+         <head>, so it's in place before the body is parsed. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .js .reading {
+        display: none;
+      }
+    </style>
     <!-- Page transitions, the script half (the CSS half is "page
          transitions" in src/styles/global.css). Tags the cross-document View
          Transition with the way you're going, so the CSS moves the right
@@ -67,6 +81,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/markdown" href="/project/infinity.md" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://micahburger.com/project/infinity","name":"Infinity · Micah Lindenberger","description":"The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.","author":{"@type":"Person","@id":"https://micahburger.com/#person","name":"Micah Lindenberger"}}</script>
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <!-- Only the weights the CSS actually asks for. A weight that isn't loaded
          gets synthesised by the browser (smeared bold, slanted fake italic),
@@ -100,11 +116,36 @@
       data-domains="micahburger.com"
       data-exclude-search="true"
     ></script>
-    <script type="module" blocking="render" crossorigin src="/assets/index-D1xJPkwt.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-5jgtW_SS.css">
+    <script type="module" blocking="render" crossorigin src="/assets/index-0vw2cg1T.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bl8dJHbx.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="reading">
+<h1>Redesign of Carrier’s Infinity thermostat and app</h1>
+<p>Carrier Residential needed a homeowner app and wall controller for Infinity, its premium smart home system. Both were dated, and Carrier wanted to compete in the smart home market.</p>
+<p>I led the creative team that redesigned the app and the wall controller together, so homeowners could easily install, monitor and manage their system and their energy use.</p>
+<ul><li>Objective: Modernize the app and wall controller, and put Carrier in a competitive position in the smart home market.</li><li>Role: Led the creative team: art direction, product design and research.</li></ul>
+<h3>Infinity app and wall controller</h3>
+<h2>Learning what homeowners valued</h2>
+<p>In discovery I studied the interaction patterns thermostats already used, from dials to sliders, and we interviewed homeowners about the features they valued most in a digital climate control. We then walked people through key tasks in prototypes, refining the design over several rounds of testing.</p>
+<p>Prototypes of the main screen, in auto and heat modes.</p>
+<p>The wall controller and the app, designed as one.</p>
+<h2>One experience, on the wall and the phone</h2>
+<h3>One design language</h3>
+<p>To simplify flows and onboarding, we brought the wall controller and the iOS app under one design language for interactions, visuals and navigation, across every journey.</p>
+<h3>Menus as cards</h3>
+<p>To keep homeowners on the main controller screen, menus are cards that slide in over it with a subtle micro-interaction.</p>
+<p>Cooling mode, and switching modes, on the main screen.</p>
+<h2>Documented for engineering</h2>
+<p>I made sure the team produced clear, concise documentation: a style guide, component and interaction libraries, prototypes and feature flows, to set engineering and QA up for success.</p>
+<p>The style guide, in light and dark.</p>
+<h2>Light and dark</h2>
+<p>We also designed light and dark modes, there for function, but also to give Infinity a premium feel and bring a little elegance into the home.</p>
+<h2>Contact</h2>
+<p><a href="mailto:micahmicahdesign@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/micahburger/">LinkedIn</a></p>
+<h2>Pages</h2>
+<ul><li><a href="/">Home</a>: Micah Lindenberger, product designer. Case studies, prototypes and work history.</li><li><a href="/project/rentspree">RentSpree</a>: Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.</li><li><a href="/project/applicant-experience/">Applicant experience</a>: The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.</li><li><a href="/project/opendoor">Opendoor</a>: I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.</li><li><a href="/project/lincoln">Lincoln.com</a>: I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.</li><li><a href="/project/infinity">Infinity Thermostat</a>: The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.</li><li><a href="/project/archive">Archive</a>: Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.</li></ul>
+</div></div>
     <!-- blocking="render": the first paint waits for the app, so a page
          transition's snapshot of this page is the page, not an empty #root
          (main.tsx says more). Browsers that don't know

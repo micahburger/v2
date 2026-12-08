@@ -25,6 +25,20 @@
         }
       })();
     </script>
+    <!-- The reading copy (src/data/reading.ts): the page's words, written
+         into #root at build for crawlers and agents that don't run
+         scripts. main.tsx replaces it as the app starts; this hides it
+         before then, so a visitor with scripts on never sees it, while
+         one without them gets it as the page. The class is set here, in
+         <head>, so it's in place before the body is parsed. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .js .reading {
+        display: none;
+      }
+    </style>
     <!-- Page transitions, the script half (the CSS half is "page
          transitions" in src/styles/global.css). Tags the cross-document View
          Transition with the way you're going, so the CSS moves the right
@@ -67,6 +81,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/markdown" href="/project/opendoor.md" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://micahburger.com/project/opendoor","name":"Opendoor · Micah Lindenberger","description":"I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.","author":{"@type":"Person","@id":"https://micahburger.com/#person","name":"Micah Lindenberger"}}</script>
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <!-- Only the weights the CSS actually asks for. A weight that isn't loaded
          gets synthesised by the browser (smeared bold, slanted fake italic),
@@ -100,11 +116,47 @@
       data-domains="micahburger.com"
       data-exclude-search="true"
     ></script>
-    <script type="module" blocking="render" crossorigin src="/assets/index-D1xJPkwt.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-5jgtW_SS.css">
+    <script type="module" blocking="render" crossorigin src="/assets/index-0vw2cg1T.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bl8dJHbx.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="reading">
+<h1>Redesign of Opendoor’s seller experience</h1>
+<p>Opendoor was adding ‘List with Opendoor’ alongside its cash offer. Sellers needed a clear way to compare the two options, understand their offer, and know what would happen next.</p>
+<p>I led the redesign of the seller experience with Product, Design, and Engineering, simplifying key pages and forms while updating the visual and interaction patterns used across the journey.</p>
+<ul><li>Objective: Help sellers compare their options, understand pricing, and move forward with a clear next step.</li><li>Role: Led the experience redesign in partnership with Product, Design, and Engineering.</li><li>Outcome: A 22% rise in sellers scheduling the first video call.</li></ul>
+<h2>What sellers needed to understand</h2>
+<h3>Compare the selling options</h3>
+<p>Selling directly to Opendoor and listing on the market trade speed against price in different ways. Sellers needed an easy way to weigh the two side by side.</p>
+<h3>Understand the offer</h3>
+<p>Sellers needed to see the offer, the range around it, and the factors that shaped it, including fees and condition adjustments.</p>
+<h3>Know what happens next</h3>
+<p>Selling takes several steps. Forms and navigation varied from page to page, especially on mobile, which made it hard to tell where you were and what to do next.</p>
+<p>The seller journey for both paths, from the first offer through the video call and walkthrough to closing.</p>
+<h2>Making the offer and next steps clearer</h2>
+<p>After onboarding, sellers arrive at the preliminary offer page. That offer is based on what Opendoor knows about the home so far; a precise cash offer follows the home assessment. The page has to explain the number and lead to the next step: scheduling a video call.</p>
+<p>We tested how to present the offer range and explored card layouts that made pricing recognizable as Opendoor. We simplified the page and its content, explained what happens next, and paired a prominent blue CTA with a progress indicator so sellers could understand where they were in the process and what to expect.</p>
+<h3>Comparing the two ways to sell</h3>
+<p>Sell to Opendoor and List with Opendoor sit side by side, each with a one-line description, a ballpark price range, a timeline, and the number of showings. Sellers can weigh speed against price on one screen, with a full comparison chart a tap away and one button to schedule the video call.</p>
+<h3>One form pattern</h3>
+<p>Every form step shares one layout: a plain question, a line of context, large answer options, and a persistent ‘Next’ button in the same place on every step. Sellers learn the pattern once, on mobile and desktop.</p>
+<h3>One next step at a time</h3>
+<p>Earlier flows branched in several directions. Now each stage ends in a single ‘Next step’ bar with one blue button, such as Schedule video call or Sign and close. A progress list runs from Request offer to Sign &amp; Close and marks what’s up next, and forms show a progress bar above the back and Next buttons.</p>
+<h3>Final offer breakdown</h3>
+<p>The final offer lists each charge and adjustment with a plain explanation: the Simple Sale charge and condition adjustments, then the proceeds from Opendoor. Costs outside of Opendoor, such as title and escrow, are shown separately as fees paid to third parties.</p>
+<h3>Novo design system</h3>
+<h3>Extending the redesign across the design system</h3>
+<p>The new visual style, Novo, was built on design tokens, so shared styles such as colour, type, and cards could be maintained and updated across the design system rather than screen by screen.</p>
+<h2>Outcomes</h2>
+<p>Video call scheduling rose 22%, final offers received rose 12%, and sellers closed 3 days sooner on average.</p>
+<ul><li>22% rise in sellers scheduling the first video call</li><li>12% lift in final offers received</li><li>3 days faster to close, on average</li></ul>
+<h3>What I learned</h3>
+<p>The page needed to do two jobs: make the offer recognizable as Opendoor and make the process easy to understand. Layout, content, and navigation had to work together, with enough information to explain the offer without overwhelming the next step.</p>
+<h2>Contact</h2>
+<p><a href="mailto:micahmicahdesign@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/micahburger/">LinkedIn</a></p>
+<h2>Pages</h2>
+<ul><li><a href="/">Home</a>: Micah Lindenberger, product designer. Case studies, prototypes and work history.</li><li><a href="/project/rentspree">RentSpree</a>: Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.</li><li><a href="/project/applicant-experience/">Applicant experience</a>: The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.</li><li><a href="/project/opendoor">Opendoor</a>: I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.</li><li><a href="/project/lincoln">Lincoln.com</a>: I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.</li><li><a href="/project/infinity">Infinity Thermostat</a>: The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.</li><li><a href="/project/archive">Archive</a>: Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.</li></ul>
+</div></div>
     <!-- blocking="render": the first paint waits for the app, so a page
          transition's snapshot of this page is the page, not an empty #root
          (main.tsx says more). Browsers that don't know

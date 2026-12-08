@@ -25,6 +25,20 @@
         }
       })();
     </script>
+    <!-- The reading copy (src/data/reading.ts): the page's words, written
+         into #root at build for crawlers and agents that don't run
+         scripts. main.tsx replaces it as the app starts; this hides it
+         before then, so a visitor with scripts on never sees it, while
+         one without them gets it as the page. The class is set here, in
+         <head>, so it's in place before the body is parsed. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .js .reading {
+        display: none;
+      }
+    </style>
     <!-- Page transitions, the script half (the CSS half is "page
          transitions" in src/styles/global.css). Tags the cross-document View
          Transition with the way you're going, so the CSS moves the right
@@ -67,6 +81,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/markdown" href="/index.md" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://micahburger.com/","name":"Micah Lindenberger","description":"Micah Lindenberger, product designer. Case studies, prototypes and work history.","mainEntity":{"@type":"Person","@id":"https://micahburger.com/#person","name":"Micah Lindenberger","url":"https://micahburger.com/","jobTitle":"Sr. Staff Product Designer","worksFor":{"@type":"Organization","name":"RentSpree","url":"https://www.rentspree.com/"},"sameAs":["https://www.linkedin.com/in/micahburger/"]}}</script>
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <!-- Only the weights the CSS actually asks for. A weight that isn't loaded
          gets synthesised by the browser (smeared bold, slanted fake italic),
@@ -100,11 +116,23 @@
       data-domains="micahburger.com"
       data-exclude-search="true"
     ></script>
-    <script type="module" blocking="render" crossorigin src="/assets/index-D1xJPkwt.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-5jgtW_SS.css">
+    <script type="module" blocking="render" crossorigin src="/assets/index-0vw2cg1T.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bl8dJHbx.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="reading">
+<h1>Micah Lindenberger</h1>
+<p>Dedicated to transforming platforms and products into intuitive, engaging experiences that put customers at the center.</p>
+<p>Sr. Staff Product Designer at RentSpree.</p>
+<h2>Select clients</h2>
+<p>RentSpree, Opendoor, Carrier, Comcast, American Bar Association, BBC News, Vanity Fair, WWE, Lincoln, New York State, MIT Sloan School of Management, Tory Burch, Collins Aerospace, American Express.</p>
+<h2>Work history</h2>
+<ul><li>Sr. Staff Product Designer, <a href="https://www.rentspree.com/">RentSpree</a>, Mar 2025 - Present, New York, NY</li><li>Staff Product Designer, <a href="https://www.opendoor.com/">Opendoor</a>, Feb 2022 - Dec 2024, Los Angeles, CA</li><li>Product Design Manager, <a href="https://www.rtx.com/">Raytheon Technologies</a>, Sept 2018 - Jan 2022, Brooklyn, New York</li><li>Design Director, <a href="https://www.hudsonrouge.com/">Hudson Rouge</a>, Apr 2017 - Sept 2018, NYC, New York</li><li>Senior Product Design, <a href="https://www.codeandtheory.com/">Code &amp; Theory</a>, Feb 2013 - Mar 2017, NYC, New York</li><li>Founding Designer, Tip or Skip, April 2012 - Feb 2013, NYC, New York</li><li>Product Designer, <a href="https://hansoninc.com/work">Hanson Digital</a>, Aug 2010 - Apr 2012, Maumee, Ohio</li></ul>
+<h2>Featured projects</h2>
+<ul><li><a href="/project/rentspree">RentSpree</a>: Recent product work across the rental workflow, in four projects: the applicant experience, requesting an application, messaging and the Rental Assistant.</li><li><a href="/project/applicant-experience/">Applicant experience</a>: The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.</li><li><a href="https://lattice2026.micahburger.com/">Lattice</a> is an interactive design explorer for shaping digital art direction. Mix typography, color, layout, spacing, and content to create live compositions, with a Creative Guide that explains the thinking behind each choice.</li><li><a href="/project/opendoor">Opendoor</a> was adding ‘List with Opendoor’ alongside its cash offer. I led the redesign of the seller experience so sellers could compare the two options, understand their offer, and know what would happen next.</li><li><a href="/project/lincoln">Lincoln.com</a> needed a new way to introduce shoppers to Lincoln’s luxury lineup. I redesigned Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.</li><li><a href="/project/infinity">Infinity Thermostat</a>: I led the creative team that redesigned the app and wall controller for Infinity, Carrier’s premium smart home system, so homeowners could easily install, monitor and manage their system and their energy use.</li><li><a href="/project/archive">Archive</a>: Earlier work for <a href="/project/archive#fpo">Collins Aerospace</a>, <a href="/project/archive#wwe">WWE</a>, <a href="/project/archive#aba">the American Bar Association</a>, <a href="/project/archive#bbc">BBC News</a> and <a href="/project/archive#rockwell">Rockwell Group</a>.</li></ul>
+<h2>Contact</h2>
+<p><a href="mailto:micahmicahdesign@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/micahburger/">LinkedIn</a></p>
+</div></div>
     <!-- blocking="render": the first paint waits for the app, so a page
          transition's snapshot of this page is the page, not an empty #root
          (main.tsx says more). Browsers that don't know

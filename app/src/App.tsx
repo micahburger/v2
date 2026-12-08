@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSectionStage } from "./hooks";
 import { useHomeScroll } from "./homeScroll";
 import { HOME_LAB, useLab } from "./lab";
-import { contact } from "./data/site";
+import { contact, statement } from "./data/site";
 import LabPanel from "./components/LabPanel";
 import FeaturedProjects from "./components/FeaturedProjects";
 import ClientQuilt from "./components/ClientQuilt";
@@ -44,10 +44,7 @@ export default function App() {
           <h1 className="hero__name" tabIndex={-1}>
             Micah Lindenberger
           </h1>
-          <p className="hero__statement">
-            Dedicated to transforming platforms and products into intuitive, engaging experiences
-            that put customers at the center.
-          </p>
+          <p className="hero__statement">{statement}</p>
         </section>
 
         <section className="section wrap" aria-labelledby="clients-title" data-stage="0">

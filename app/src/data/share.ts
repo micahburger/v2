@@ -5,7 +5,7 @@
 //
 // These have to be in the HTML the server sends, not set by the app:
 // link-preview crawlers don't run JavaScript. So vite.config.ts (the
-// shareHead plugin) writes them into index.html for the homepage and, at
+// sharePages plugin) writes them into index.html for the homepage and, at
 // build time, into a copy of it per case study (project/<slug>.html),
 // which .htaccess serves for /project/<slug>. The applicant experience is
 // plain HTML and carries its own copy of these tags in its <head>; keep

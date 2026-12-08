@@ -2979,3 +2979,43 @@ html:active-view-transition-type(to-home)::view-transition-new(root) {
     min-width: min(300px, calc(100vw - 32px));
   }
 }
+
+/* ---- reading copy ----
+   The page's words as plain HTML, written into #root at build for
+   crawlers and agents that don't run scripts (src/data/reading.ts).
+   index.html hides it once scripts run (.js .reading) and main.tsx
+   replaces it, so only a visitor with scripts off ever sees it: then it
+   is the page, so it gets a readable column in the site's own type and
+   palette, and nothing more. 500 is the heaviest Poppins weight loaded. */
+.reading {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 64px 16px 96px;
+}
+
+.reading h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.reading h2 {
+  margin-top: 48px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.reading h3 {
+  margin-top: 24px;
+  font-weight: 500;
+}
+
+.reading p,
+.reading ul {
+  margin-top: 12px;
+}
+
+.reading ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}

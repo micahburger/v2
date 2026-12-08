@@ -258,6 +258,12 @@ export const jobs: Job[] = [
   { company: "HANSON DIGITAL", name: "Hanson Digital", tile: "/img/workhistory/hanson.svg", role: "Product Designer", dates: "Aug 2010 - Apr 2012", location: "Maumee, Ohio", href: "https://hansoninc.com/work", start: "2010-08", end: "2012-04" },
 ];
 
+/** The hero line under the name. Here rather than in App.tsx since
+ *  2026-12-07, so the reading copy and llms.txt (data/reading.ts) say the
+ *  same thing the page does. */
+export const statement =
+  "Dedicated to transforming platforms and products into intuitive, engaging experiences that put customers at the center.";
+
 export const contact = {
   email: "micahmicahdesign@gmail.com",
   linkedin: "https://www.linkedin.com/in/micahburger/",

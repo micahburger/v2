@@ -29,6 +29,25 @@
   Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'self' https://micahburger.com https://*.micahburger.com http://localhost:*"
 </IfModule>
 
+# ---- the site as text, for agents ----
+# The Markdown twins, llms.txt and llms-full.txt (app/src/data/reading.ts).
+# Served as UTF-8 text so the curly quotes survive. Kept out of search
+# results (noindex) because each is a copy of a page that is in them: a
+# search should land a person on the page, not its text version. noindex
+# only stops listing; agents and crawlers still read the files.
+# A page and its twin share an address (see the Accept rules below), so
+# both say Vary: Accept, and a cache never hands one to the other's asker.
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
+<IfModule mod_headers.c>
+  <FilesMatch "\.md$|^llms(-full)?\.txt$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+  <FilesMatch "\.(html|md)$">
+    Header merge Vary Accept
+  </FilesMatch>
+</IfModule>
+
 # A retired address (the 410s below) still shows a person the homepage,
 # with the 410 status for crawlers, instead of the server's bare error
 # page. The app reads the path, finds no case study, and renders home.
@@ -51,8 +70,32 @@ ErrorDocument 410 /index.html
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule ^(.*)$ https://micahburger.com/$1 [R=301,L]
 
+  # ---- the site as Markdown, for agents ----
+  # Each page has a Markdown twin the build writes (app/src/data/reading.ts
+  # says why): /index.md for the homepage, /project/<slug>.md for each case
+  # study. A client that asks for Markdown by name (Accept: text/markdown,
+  # as Cloudflare's Markdown for Agents and some AI agents send) gets the
+  # twin at the page's own address; everyone else gets the page. A
+  # q=0 ("anything but Markdown") doesn't count as asking. The address
+  # stays the same, so this is an internal rewrite, like the case study
+  # copies below.
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteCond %{HTTP:Accept} !text/markdown\s*;\s*q=0(\.0*)?\s*(,|$)
+  RewriteRule ^$ index.md [L]
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteCond %{HTTP:Accept} !text/markdown\s*;\s*q=0(\.0*)?\s*(,|$)
+  RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+  RewriteRule ^(project/[a-z0-9-]+)/?$ $1.md [L]
+
+  # The twins are the only Markdown this site serves, so they're let
+  # through by name before the rule below refuses every other .md (the
+  # repo's CLAUDE.md sits in this same folder). In .htaccess an internal
+  # rewrite runs these rules again on the new path, which is why the
+  # negotiated requests above also pass through here.
+  RewriteRule ^(index|project/[a-z0-9-]+)\.md$ - [L]
+
   # ---- not part of the site ----
-  # The source (app/), the build script, the project notes and any
+  # The source (app/), the build script, the project notes and any other
   # Markdown, scripts, configs, source maps or dotfiles: refused before the
   # "real files" rule below can serve them. Forbidden rather than 404 to
   # match what the host already does for .git. .well-known stays open for

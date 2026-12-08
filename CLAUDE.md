@@ -368,7 +368,35 @@ One system for how things move, in `app/src/styles/global.css`:
   1200×630 card in `src/data/share.ts` + `public/og/` (the build writes
   `project/<slug>.html` with its link-preview tags, which `.htaccess` serves
   for `/project/<slug>`), and a line in `public/sitemap.xml`. The applicant
-  experience is plain HTML and keeps its own copy of the tags.
+  experience is plain HTML and keeps its own copy of the tags. Its reading
+  copy, Markdown twin and llms.txt line come for free (next point), but
+  `src/data/reading.ts` lists the case studies for llms.txt by slug, so add
+  it there too.
+- **The site as text, for AI agents** (2026-12-07). AI crawlers (GPTBot,
+  ClaudeBot) don't run JavaScript, so every React page used to reach them
+  as an empty `#root`. `src/data/reading.ts` turns the data files into,
+  at build (the `sharePages` plugin in `vite.config.ts`):
+  - a **reading copy** of each page's words inside its `#root`, hidden by
+    `.js .reading` in `index.html` and replaced when `main.tsx` renders.
+    Visitors never see it unless scripts are off. Not server rendering:
+    hydrating the real components would fight the page transitions
+    (reading.ts says why).
+  - **Markdown twins** at the page address plus `.md` (`/index.md`,
+    `/project/<slug>.md`), and `.htaccess` hands them out at the page's
+    own address to anyone sending `Accept: text/markdown`;
+  - **`/llms.txt`** and **`/llms-full.txt`** (llmstxt.org);
+  - a `rel="alternate"` link to the twin and schema.org JSON-LD in each
+    `<head>` (homepage: a Person with the current role from `jobs[0]` and
+    LinkedIn).
+  Copy edits need nothing extra: change the data files and the text
+  follows. Copy that lives in a component instead won't reach the text
+  versions, which is why the hero statement moved to `site.ts`. `.htaccess`
+  lets through only `index.md` and `project/<slug>.md`, refuses every other
+  `.md` (CLAUDE.md shares the folder), and marks the twins and llms files
+  `noindex` so search results land on the real pages. Check what a
+  crawler sees with `curl -s https://micahburger.com/project/rentspree`
+  (text inside `#root`), and the Markdown with
+  `curl -H "Accept: text/markdown" https://micahburger.com/`.
 - Old WordPress addresses (`/work`, `/featured-illustrations`,
   `/project/lattice`, `/footer/*`, `wp-*`) answer 410 Gone, showing the
   homepage; the five archived studies 301 to their Archive anchor.

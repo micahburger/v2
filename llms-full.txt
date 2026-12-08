@@ -1,0 +1,498 @@
+# Micah Lindenberger
+
+> Micah Lindenberger, product designer. Case studies, prototypes and work history.
+>
+> Web page: https://micahburger.com/
+
+Dedicated to transforming platforms and products into intuitive, engaging experiences that put customers at the center.
+
+Sr. Staff Product Designer at RentSpree.
+
+## Select clients
+
+RentSpree, Opendoor, Carrier, Comcast, American Bar Association, BBC News, Vanity Fair, WWE, Lincoln, New York State, MIT Sloan School of Management, Tory Burch, Collins Aerospace, American Express.
+
+## Work history
+
+- Sr. Staff Product Designer, [RentSpree](https://www.rentspree.com/), Mar 2025 - Present, New York, NY
+- Staff Product Designer, [Opendoor](https://www.opendoor.com/), Feb 2022 - Dec 2024, Los Angeles, CA
+- Product Design Manager, [Raytheon Technologies](https://www.rtx.com/), Sept 2018 - Jan 2022, Brooklyn, New York
+- Design Director, [Hudson Rouge](https://www.hudsonrouge.com/), Apr 2017 - Sept 2018, NYC, New York
+- Senior Product Design, [Code & Theory](https://www.codeandtheory.com/), Feb 2013 - Mar 2017, NYC, New York
+- Founding Designer, Tip or Skip, April 2012 - Feb 2013, NYC, New York
+- Product Designer, [Hanson Digital](https://hansoninc.com/work), Aug 2010 - Apr 2012, Maumee, Ohio
+
+## Featured projects
+
+- [RentSpree](https://micahburger.com/project/rentspree): Recent product work across the rental workflow, in four projects: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Lattice](https://lattice2026.micahburger.com/) is an interactive design explorer for shaping digital art direction. Mix typography, color, layout, spacing, and content to create live compositions, with a Creative Guide that explains the thinking behind each choice.
+- [Opendoor](https://micahburger.com/project/opendoor) was adding ‘List with Opendoor’ alongside its cash offer. I led the redesign of the seller experience so sellers could compare the two options, understand their offer, and know what would happen next.
+- [Lincoln.com](https://micahburger.com/project/lincoln) needed a new way to introduce shoppers to Lincoln’s luxury lineup. I redesigned Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
+- [Infinity Thermostat](https://micahburger.com/project/infinity): I led the creative team that redesigned the app and wall controller for Infinity, Carrier’s premium smart home system, so homeowners could easily install, monitor and manage their system and their energy use.
+- [Archive](https://micahburger.com/project/archive): Earlier work for [Collins Aerospace](https://micahburger.com/project/archive#fpo), [WWE](https://micahburger.com/project/archive#wwe), [the American Bar Association](https://micahburger.com/project/archive#aba), [BBC News](https://micahburger.com/project/archive#bbc) and [Rockwell Group](https://micahburger.com/project/archive#rockwell).
+
+## Contact
+
+[Email](mailto:micahmicahdesign@gmail.com) · [LinkedIn](https://www.linkedin.com/in/micahburger/)
+
+---
+
+# Redesign of Opendoor’s seller experience
+
+> I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
+>
+> Web page: https://micahburger.com/project/opendoor
+
+Opendoor was adding ‘List with Opendoor’ alongside its cash offer. Sellers needed a clear way to compare the two options, understand their offer, and know what would happen next.
+
+I led the redesign of the seller experience with Product, Design, and Engineering, simplifying key pages and forms while updating the visual and interaction patterns used across the journey.
+
+- Objective: Help sellers compare their options, understand pricing, and move forward with a clear next step.
+- Role: Led the experience redesign in partnership with Product, Design, and Engineering.
+- Outcome: A 22% rise in sellers scheduling the first video call.
+
+![The redesigned final offer on a phone, held in a hand](https://micahburger.com/img/opendoor/hero.jpg)
+
+## What sellers needed to understand
+
+![The original preliminary offer screen on mobile](https://micahburger.com/img/opendoor/original-design.png)
+
+### Compare the selling options
+
+Selling directly to Opendoor and listing on the market trade speed against price in different ways. Sellers needed an easy way to weigh the two side by side.
+
+### Understand the offer
+
+Sellers needed to see the offer, the range around it, and the factors that shaped it, including fees and condition adjustments.
+
+### Know what happens next
+
+Selling takes several steps. Forms and navigation varied from page to page, especially on mobile, which made it hard to tell where you were and what to do next.
+
+![Seller experience map: from listing or selling to Opendoor, through offers, video call and walkthrough, to closing](https://micahburger.com/img/opendoor/journey-map.jpg)
+
+The seller journey for both paths, from the first offer through the video call and walkthrough to closing.
+
+## Making the offer and next steps clearer
+
+After onboarding, sellers arrive at the preliminary offer page. That offer is based on what Opendoor knows about the home so far; a precise cash offer follows the home assessment. The page has to explain the number and lead to the next step: scheduling a video call.
+
+![Before: The preliminary offer before, on mobile and desktop](https://micahburger.com/img/opendoor/prelim-offer-v1.jpg)
+
+![After: The preliminary offer redesigned in Novo, on mobile and desktop](https://micahburger.com/img/opendoor/prelim-offer-v2.jpg)
+
+We tested how to present the offer range and explored card layouts that made pricing recognizable as Opendoor. We simplified the page and its content, explained what happens next, and paired a prominent blue CTA with a progress indicator so sellers could understand where they were in the process and what to expect.
+
+![Comparing selling options: Sell to Opendoor against List with Opendoor, side by side](https://micahburger.com/img/opendoor/compare-options.png)
+
+### Comparing the two ways to sell
+
+Sell to Opendoor and List with Opendoor sit side by side, each with a one-line description, a ballpark price range, a timeline, and the number of showings. Sellers can weigh speed against price on one screen, with a full comparison chart a tap away and one button to schedule the video call.
+
+![A form step: “Which best applies to you?” with four options and a Next button](https://micahburger.com/img/opendoor/forms.jpg)
+
+### One form pattern
+
+Every form step shares one layout: a plain question, a line of context, large answer options, and a persistent ‘Next’ button in the same place on every step. Sellers learn the pattern once, on mobile and desktop.
+
+![Home details form, next step buttons and the progress list](https://micahburger.com/img/opendoor/next-steps.jpg)
+
+### One next step at a time
+
+Earlier flows branched in several directions. Now each stage ends in a single ‘Next step’ bar with one blue button, such as Schedule video call or Sign and close. A progress list runs from Request offer to Sign & Close and marks what’s up next, and forms show a progress bar above the back and Next buttons.
+
+![Final offer breakdown: charges, adjustments, proceeds and costs outside of Opendoor](https://micahburger.com/img/opendoor/offer-breakdown.png)
+
+### Final offer breakdown
+
+The final offer lists each charge and adjustment with a plain explanation: the Simple Sale charge and condition adjustments, then the proceeds from Opendoor. Costs outside of Opendoor, such as title and escrow, are shown separately as fees paid to third parties.
+
+### Novo design system
+
+![Novo design system, 1 of 6](https://micahburger.com/img/opendoor/novo-1.jpg)
+
+![Novo design system, 2 of 6](https://micahburger.com/img/opendoor/novo-2.jpg)
+
+![Novo in dark mode](https://micahburger.com/img/opendoor/novo-3.jpg)
+
+![Novo colour palette](https://micahburger.com/img/opendoor/novo-4.jpg)
+
+![Novo screen colour palette](https://micahburger.com/img/opendoor/novo-5.jpg)
+
+![Novo cards](https://micahburger.com/img/opendoor/novo-6.jpg)
+
+### Extending the redesign across the design system
+
+The new visual style, Novo, was built on design tokens, so shared styles such as colour, type, and cards could be maintained and updated across the design system rather than screen by screen.
+
+## Outcomes
+
+Video call scheduling rose 22%, final offers received rose 12%, and sellers closed 3 days sooner on average.
+
+- 22% rise in sellers scheduling the first video call
+- 12% lift in final offers received
+- 3 days faster to close, on average
+
+### What I learned
+
+The page needed to do two jobs: make the offer recognizable as Opendoor and make the process easy to understand. Layout, content, and navigation had to work together, with enough information to explain the offer without overwhelming the next step.
+
+## Contact
+
+[Email](mailto:micahmicahdesign@gmail.com) · [LinkedIn](https://www.linkedin.com/in/micahburger/)
+
+## Pages
+
+- [Home](https://micahburger.com/): Micah Lindenberger, product designer. Case studies, prototypes and work history.
+- [RentSpree](https://micahburger.com/project/rentspree): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Opendoor](https://micahburger.com/project/opendoor): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
+- [Lincoln.com](https://micahburger.com/project/lincoln): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
+- [Infinity Thermostat](https://micahburger.com/project/infinity): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.
+- [Archive](https://micahburger.com/project/archive): Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.
+
+---
+
+# Recent product work at RentSpree
+
+> Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+>
+> Web page: https://micahburger.com/project/rentspree
+
+## Applicant experience
+
+Applications carry most of RentSpree’s transactions and revenue, and most are filled out on a phone over several sittings. Applicants lost their place, found typos only after their credit and background reports came back, and couldn’t tell when the application had actually been sent.
+
+I restructured it into four predictable steps with an overview to return to, added a full review before anything goes to the credit bureau, and moved payment after that review, so paying no longer reads as finishing.
+
+Version 3.0 launches in 2027.
+
+![Applications list on mobile](https://micahburger.com/img/rentspree/applicant-list.png)
+
+![Application checklist](https://micahburger.com/img/rentspree/applicant-checklist.png)
+
+![Household details, pets](https://micahburger.com/img/rentspree/applicant-pets.png)
+
+[Read the full case study](https://micahburger.com/project/applicant-experience/)
+
+## Requesting an application
+
+Agents often send the same screening package again and again, but the old flow made them repeat the same multi-step setup every time.
+
+I collapsed the common path to a few taps: choose the property, invite renters, done. The package stays preselected across properties, while deeper controls sit one tap behind “What’s included” for agents who need to customize or stage reports over time.
+
+Once requests are out, the applications view makes progress easy to scan, with clear states for each applicant and grouped households for co-applicants and guarantors.
+
+![Invite your first applicant](https://micahburger.com/img/rentspree/request-invite.png)
+
+![What’s included in the application package](https://micahburger.com/img/rentspree/request-included.png)
+
+![Applications in progress](https://micahburger.com/img/rentspree/request-applications.png)
+
+## Messaging
+
+RentSpree connects agents, landlords, and applicants, but the conversation lived in personal texts and email, disconnected from the property and application.
+
+I designed the messaging platform around that missing context: a responsive three-column hub where every conversation is tied to a property, its participants, and application activity. The foundation was built to support future milestones, templates, notifications, and automated workflows without redesigning the core experience.
+
+![Messages list](https://micahburger.com/img/rentspree/messaging-list.png)
+
+![Conversation hub on desktop](https://micahburger.com/img/rentspree/messaging-conversation.png)
+
+![Messages on mobile](https://micahburger.com/img/rentspree/messaging-detail.png)
+
+## Rental Assistant
+
+Screening an applicant or listing a property meant learning RentSpree’s navigation before getting anything done. I designed a conversational layer that lets agents start those jobs directly.
+
+The workflows themselves worked: 79% of people who started creating an ApplyLink finished one, while 514 reviewed conversations produced zero compliance failures. But adoption exposed a more interesting problem. After reviewing all 1,083 sessions, I found that more than half of users disappeared when we asked for a property address.
+
+The next iteration is in the works.
+
+![Assistant welcome](https://micahburger.com/img/rentspree/assistant-welcome.png)
+
+![Assistant conversation](https://micahburger.com/img/rentspree/assistant-conversation.png)
+
+![Assistant address search](https://micahburger.com/img/rentspree/assistant-address.png)
+
+## Contact
+
+[Email](mailto:micahmicahdesign@gmail.com) · [LinkedIn](https://www.linkedin.com/in/micahburger/)
+
+## Pages
+
+- [Home](https://micahburger.com/): Micah Lindenberger, product designer. Case studies, prototypes and work history.
+- [RentSpree](https://micahburger.com/project/rentspree): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Opendoor](https://micahburger.com/project/opendoor): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
+- [Lincoln.com](https://micahburger.com/project/lincoln): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
+- [Infinity Thermostat](https://micahburger.com/project/infinity): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.
+- [Archive](https://micahburger.com/project/archive): Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.
+
+---
+
+# Redesign of Lincoln’s Build and Price
+
+> I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
+>
+> Web page: https://micahburger.com/project/lincoln
+
+Lincoln.com needed a new way to introduce shoppers to Lincoln’s latest luxury lineup. At the center was Build and Price, one of the most visited parts of the site, where shoppers configure their own Lincoln and see what it costs.
+
+Working with a small digital team, I redesigned Build and Price as a responsive experience that made pricing and the essentials easy to follow, with customizing the car as the hero.
+
+- Objective: Make building and pricing a Lincoln simple on any screen, and as considered as the brand.
+- Role: Art direction and product design, shared with Natalie Cho.
+- Outcome: In A/B testing against the legacy experience, engagement and vehicle purchase rates rose.
+
+![Build and Price on a phone, its step menu open, over a Lincoln on a mountain road](https://micahburger.com/img/lincoln/hero.jpg)
+
+![Build and Price on a laptop and a phone: choosing the exterior paint for a 2017 Lincoln MKZ](https://micahburger.com/img/lincoln/devices.jpg)
+
+Build and Price on desktop and mobile.
+
+## What buyers needed
+
+We ran several rounds of user testing to understand what motivates a buyer. Three needs came up.
+
+![Payment summary for a 2017 Lincoln MKZ Premiere: base MSRP, options, destination charges, incentives, net price and monthly payment](https://micahburger.com/img/lincoln/pricing.jpg)
+
+### Clear pricing
+
+Buyers wanted a cost structure they could see through: what the car costs, what each option adds, and what that means each month.
+
+### Features of their choosing
+
+Buyers valued being able to add the specific features they wanted to their car.
+
+### Delivery to their door
+
+Once the car was built, buyers wanted the option to schedule delivery to their home.
+
+![Choosing a model on desktop: Premiere, Select, Reserve and Black Label, each with its price and fuel economy](https://micahburger.com/img/lincoln/models.jpg)
+
+### Designed around those three
+
+The redesign took on each point of friction: pricing laid out line by line, a clear choice at every step, and delivery at home as part of the journey. In A/B testing against the legacy experience, it raised engagement and vehicle purchase rates.
+
+## Start on the web, finish on a phone
+
+The new Build and Price worked across devices, so a shopper could start a build on the web and carry on with it on mobile.
+
+![Three mobile screens: the model, the step menu open, and the payment summary](https://micahburger.com/img/lincoln/mobile-steps.jpg)
+
+On mobile, a progressive dropdown moves between the steps, so shoppers can go back to add or edit a feature, or change the model, at any point.
+
+![Exterior accessories and the build summary on a laptop, with fuel type and model on a phone](https://micahburger.com/img/lincoln/build-summary.jpg)
+
+Accessories and the build summary on desktop, and the same build on a phone.
+
+## A style guide built for accessibility
+
+A core part of the work was a comprehensive, accessibility-focused style guide, which we turned into a component library for the key screens and the detail pages.
+
+### Lincoln style guide and components
+
+![Style guide: type, icons, buttons and the colour palette](https://micahburger.com/img/lincoln/style-guide.jpg)
+
+![Type sizes to the AA standard, and the component library](https://micahburger.com/img/lincoln/components.jpg)
+
+![Hover style guide for the model, trim and accessory selectors](https://micahburger.com/img/lincoln/hover-guide.jpg)
+
+![Introducing the 2019 Lincoln Nautilus, a detail page built from the library](https://micahburger.com/img/lincoln/nautilus.jpg)
+
+![A detail page with a video header: Let Anticipation Give Way to Elation](https://micahburger.com/img/lincoln/detail-page.jpg)
+
+### An interactive guide
+
+I led a junior designer in making the guide interactive, with its animations, hover states and transitions. We worked with marketing, art directors and copywriters to plan a cohesive launch.
+
+## Contact
+
+[Email](mailto:micahmicahdesign@gmail.com) · [LinkedIn](https://www.linkedin.com/in/micahburger/)
+
+## Pages
+
+- [Home](https://micahburger.com/): Micah Lindenberger, product designer. Case studies, prototypes and work history.
+- [RentSpree](https://micahburger.com/project/rentspree): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Opendoor](https://micahburger.com/project/opendoor): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
+- [Lincoln.com](https://micahburger.com/project/lincoln): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
+- [Infinity Thermostat](https://micahburger.com/project/infinity): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.
+- [Archive](https://micahburger.com/project/archive): Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.
+
+---
+
+# Redesign of Carrier’s Infinity thermostat and app
+
+> The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.
+>
+> Web page: https://micahburger.com/project/infinity
+
+Carrier Residential needed a homeowner app and wall controller for Infinity, its premium smart home system. Both were dated, and Carrier wanted to compete in the smart home market.
+
+I led the creative team that redesigned the app and the wall controller together, so homeowners could easily install, monitor and manage their system and their energy use.
+
+- Objective: Modernize the app and wall controller, and put Carrier in a competitive position in the smart home market.
+- Role: Led the creative team: art direction, product design and research.
+
+![The app’s main screen cooling to 75°, over a photo of a father lifting his child at home](https://micahburger.com/img/infinity/hero.jpg)
+
+### Infinity app and wall controller
+
+![Setting a weekly schedule and comfort profiles in the app](https://micahburger.com/img/infinity/schedule.jpg)
+
+![Three wall controller screens](https://micahburger.com/img/infinity/controller.jpg)
+
+![The app’s welcome screen and comfort settings](https://micahburger.com/img/infinity/onboarding.jpg)
+
+## Learning what homeowners valued
+
+In discovery I studied the interaction patterns thermostats already used, from dials to sliders, and we interviewed homeowners about the features they valued most in a digital climate control. We then walked people through key tasks in prototypes, refining the design over several rounds of testing.
+
+![Prototype of the main screen in auto mode](https://micahburger.com/img/infinity/auto-mode.gif)
+
+![Prototype of the main screen in heat mode](https://micahburger.com/img/infinity/heat-mode.gif)
+
+Prototypes of the main screen, in auto and heat modes.
+
+![The wall controller heating to 80° beside the app’s home screen, in a kitchen](https://micahburger.com/img/infinity/in-home.jpg)
+
+The wall controller and the app, designed as one.
+
+## One experience, on the wall and the phone
+
+![The mode menu sliding up over the main screen: cool, heat, auto, fan and off](https://micahburger.com/img/infinity/mode-menu.jpg)
+
+### One design language
+
+To simplify flows and onboarding, we brought the wall controller and the iOS app under one design language for interactions, visuals and navigation, across every journey.
+
+### Menus as cards
+
+To keep homeowners on the main controller screen, menus are cards that slide in over it with a subtle micro-interaction.
+
+![The main screen in cooling mode](https://micahburger.com/img/infinity/cooling-mode.gif)
+
+![Switching modes from the main screen](https://micahburger.com/img/infinity/modes.gif)
+
+Cooling mode, and switching modes, on the main screen.
+
+## Documented for engineering
+
+I made sure the team produced clear, concise documentation: a style guide, component and interaction libraries, prototypes and feature flows, to set engineering and QA up for success.
+
+![Style guide in light mode: type, UI elements, icons and colours](https://micahburger.com/img/infinity/style-light.jpg)
+
+![Style guide in dark mode: type, UI elements, icons and colours](https://micahburger.com/img/infinity/style-dark.jpg)
+
+The style guide, in light and dark.
+
+## Light and dark
+
+We also designed light and dark modes, there for function, but also to give Infinity a premium feel and bring a little elegance into the home.
+
+![Light: The wall controller and the app in light mode, in a living room](https://micahburger.com/img/infinity/wall-light.jpg)
+
+![Dark: The wall controller and the app in dark mode, in the same room](https://micahburger.com/img/infinity/wall-dark.jpg)
+
+## Contact
+
+[Email](mailto:micahmicahdesign@gmail.com) · [LinkedIn](https://www.linkedin.com/in/micahburger/)
+
+## Pages
+
+- [Home](https://micahburger.com/): Micah Lindenberger, product designer. Case studies, prototypes and work history.
+- [RentSpree](https://micahburger.com/project/rentspree): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Opendoor](https://micahburger.com/project/opendoor): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
+- [Lincoln.com](https://micahburger.com/project/lincoln): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
+- [Infinity Thermostat](https://micahburger.com/project/infinity): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.
+- [Archive](https://micahburger.com/project/archive): Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.
+
+---
+
+# Archive
+
+> Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.
+>
+> Web page: https://micahburger.com/project/archive
+
+Earlier projects, kept here as short previews rather than full case studies. Open one for the gist and a few screens.
+
+## Collins Aerospace: Flight Profile Optimizer (2022)
+
+A tablet app that suggests faster, greener and cheaper routes to pilots in flight.
+
+Role: Design lead, Product design, Research.
+
+Collins licensed NASA's TASAR algorithm, which had saved fuel and time in trials with Alaska Airlines, and needed to turn it into an app pilots would actually use across its EFB products. As design lead I shaped the layout, look and feel and interactions, and managed a second designer. We validated the designs in 31 interviews and usability tests before development.
+
+- An app that works in portrait and landscape, with a split-screen mode for running two apps
+- An experience map of in-flight rerouting between pilots, dispatchers and air traffic control
+- A component library that kept design, engineering and QA in step
+
+Pilots rated FPO 4.8 out of 5 for usefulness.
+
+## WWE: WWE.com redesign (2017)
+
+A ground-up, responsive redesign of WWE.com, the hub for millions of wrestling fans.
+
+Role: Senior product design, Design system, Responsive web.
+
+The old site had fragmented content, wasn't responsive and couldn't produce usable analytics. We rebuilt it around video and storytelling, with immersive landing pages for legacy matches, superstars and championships, and a clearer path into WWE Network. The goal was longer viewing sessions and more Network subscriptions.
+
+- Landing pages that mix panoramic visuals, timelines, video highlights and stats
+- A responsive component library, themed for Raw, SmackDown, NXT and WrestleMania
+- A style guide and image-crop specs for WWE's editorial and photo teams
+
+## American Bar Association: americanbar.org redesign (2016)
+
+One modern look for the ABA's 30-plus websites, made to appeal to the next generation of lawyers.
+
+Role: Senior product design, Visual design, Design system.
+
+The ABA's digital board needed a consistent look across more than 30 sites, and a fresher one for younger lawyers. I explored how color, type, illustration and data visualization could modernize a respected institution, and with a team of three designed the pages that became the new brand's design system. Navigation centered on a feed of story cards, so people could find content faster.
+
+- A brand design system of type, color, interaction animation and layouts
+- A responsive library of feed components that editors use to build each section
+- Feature pages for the busiest sections: events, CLE courses, legal news and the store
+
+## BBC News: BBC News Stream (2015)
+
+A video-led news app for iPhone and iPad, made to reach a new audience.
+
+Role: Lead designer, Interaction design, iPhone and iPad.
+
+The BBC News digital team wanted a video-first experience that would bring in, and hold, a new audience. Within the BBC News guidelines, we explored two directions that shaped the news around the time of day: the commute, lunch, longer evening stories and breaking news. We tested and iterated on browsing habits and autoplay.
+
+- Two design directions for iPhone and iPad, tested against how people browse
+- Active and passive viewing modes, with passive playing the news hands-free
+- A smart queue that let editors add and update news chapters through the day
+
+## Rockwell Group: Hospitality portfolio (2015)
+
+A new way to explore Rockwell Group's hotel and hospitality work.
+
+Role: Senior product design, Visual design, Responsive web.
+
+Rockwell Group, an interior design firm, wanted its hospitality projects to invite exploration across many hotel brands. I redesigned the hospitality page, the entry point to its restaurants, lobbies, stages and other spaces, around a modular grid. Stark, minimal styling kept the imagery and stories in front.
+
+- A modular grid of brands that works at every breakpoint
+- A dark landing page that hands off to light detail pages, for contrast
+- Project detail pages that lead with photography and story
+
+## Contact
+
+[Email](mailto:micahmicahdesign@gmail.com) · [LinkedIn](https://www.linkedin.com/in/micahburger/)
+
+## Pages
+
+- [Home](https://micahburger.com/): Micah Lindenberger, product designer. Case studies, prototypes and work history.
+- [RentSpree](https://micahburger.com/project/rentspree): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Opendoor](https://micahburger.com/project/opendoor): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
+- [Lincoln.com](https://micahburger.com/project/lincoln): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
+- [Infinity Thermostat](https://micahburger.com/project/infinity): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.
+- [Archive](https://micahburger.com/project/archive): Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.

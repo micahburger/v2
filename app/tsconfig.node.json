@@ -5,8 +5,10 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "strict": true,
     "emitDeclarationOnly": true,
     "outDir": "node_modules/.tmp/tsconfig.node"
   },
-  "include": ["vite.config.ts", "src/data/share.ts"]
+  "include": ["vite.config.ts", "src/data/*.ts", "src/data/*.json"]
 }

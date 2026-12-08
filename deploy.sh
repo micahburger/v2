@@ -6,6 +6,9 @@ set -e
 cd "$(dirname "$0")"
 npm --prefix app run build
 rm -f index.html
+# The text versions the build writes for AI agents (app/src/data/reading.ts)
+# sit at the root too; project/<slug>.md go with project/ below.
+rm -f index.md llms.txt llms-full.txt
 # Everything app/public ships (img/, and project/ for the static applicant
 # experience page since 2026-11-11) is cleared too, so a file deleted from
 # the source doesn't linger in what Hostinger serves.

@@ -25,6 +25,20 @@
         }
       })();
     </script>
+    <!-- The reading copy (src/data/reading.ts): the page's words, written
+         into #root at build for crawlers and agents that don't run
+         scripts. main.tsx replaces it as the app starts; this hides it
+         before then, so a visitor with scripts on never sees it, while
+         one without them gets it as the page. The class is set here, in
+         <head>, so it's in place before the body is parsed. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .js .reading {
+        display: none;
+      }
+    </style>
     <!-- Page transitions, the script half (the CSS half is "page
          transitions" in src/styles/global.css). Tags the cross-document View
          Transition with the way you're going, so the CSS moves the right
@@ -67,6 +81,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/markdown" href="/project/archive.md" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://micahburger.com/project/archive","name":"Archive · Micah Lindenberger","description":"Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.","author":{"@type":"Person","@id":"https://micahburger.com/#person","name":"Micah Lindenberger"}}</script>
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <!-- Only the weights the CSS actually asks for. A weight that isn't loaded
          gets synthesised by the browser (smeared bold, slanted fake italic),
@@ -100,11 +116,44 @@
       data-domains="micahburger.com"
       data-exclude-search="true"
     ></script>
-    <script type="module" blocking="render" crossorigin src="/assets/index-D1xJPkwt.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-5jgtW_SS.css">
+    <script type="module" blocking="render" crossorigin src="/assets/index-0vw2cg1T.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bl8dJHbx.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="reading">
+<h1>Archive</h1>
+<p>Earlier projects, kept here as short previews rather than full case studies. Open one for the gist and a few screens.</p>
+<h2>Collins Aerospace: Flight Profile Optimizer (2022)</h2>
+<p>A tablet app that suggests faster, greener and cheaper routes to pilots in flight.</p>
+<p>Role: Design lead, Product design, Research.</p>
+<p>Collins licensed NASA's TASAR algorithm, which had saved fuel and time in trials with Alaska Airlines, and needed to turn it into an app pilots would actually use across its EFB products. As design lead I shaped the layout, look and feel and interactions, and managed a second designer. We validated the designs in 31 interviews and usability tests before development.</p>
+<ul><li>An app that works in portrait and landscape, with a split-screen mode for running two apps</li><li>An experience map of in-flight rerouting between pilots, dispatchers and air traffic control</li><li>A component library that kept design, engineering and QA in step</li></ul>
+<p>Pilots rated FPO 4.8 out of 5 for usefulness.</p>
+<h2>WWE: WWE.com redesign (2017)</h2>
+<p>A ground-up, responsive redesign of WWE.com, the hub for millions of wrestling fans.</p>
+<p>Role: Senior product design, Design system, Responsive web.</p>
+<p>The old site had fragmented content, wasn't responsive and couldn't produce usable analytics. We rebuilt it around video and storytelling, with immersive landing pages for legacy matches, superstars and championships, and a clearer path into WWE Network. The goal was longer viewing sessions and more Network subscriptions.</p>
+<ul><li>Landing pages that mix panoramic visuals, timelines, video highlights and stats</li><li>A responsive component library, themed for Raw, SmackDown, NXT and WrestleMania</li><li>A style guide and image-crop specs for WWE's editorial and photo teams</li></ul>
+<h2>American Bar Association: americanbar.org redesign (2016)</h2>
+<p>One modern look for the ABA's 30-plus websites, made to appeal to the next generation of lawyers.</p>
+<p>Role: Senior product design, Visual design, Design system.</p>
+<p>The ABA's digital board needed a consistent look across more than 30 sites, and a fresher one for younger lawyers. I explored how color, type, illustration and data visualization could modernize a respected institution, and with a team of three designed the pages that became the new brand's design system. Navigation centered on a feed of story cards, so people could find content faster.</p>
+<ul><li>A brand design system of type, color, interaction animation and layouts</li><li>A responsive library of feed components that editors use to build each section</li><li>Feature pages for the busiest sections: events, CLE courses, legal news and the store</li></ul>
+<h2>BBC News: BBC News Stream (2015)</h2>
+<p>A video-led news app for iPhone and iPad, made to reach a new audience.</p>
+<p>Role: Lead designer, Interaction design, iPhone and iPad.</p>
+<p>The BBC News digital team wanted a video-first experience that would bring in, and hold, a new audience. Within the BBC News guidelines, we explored two directions that shaped the news around the time of day: the commute, lunch, longer evening stories and breaking news. We tested and iterated on browsing habits and autoplay.</p>
+<ul><li>Two design directions for iPhone and iPad, tested against how people browse</li><li>Active and passive viewing modes, with passive playing the news hands-free</li><li>A smart queue that let editors add and update news chapters through the day</li></ul>
+<h2>Rockwell Group: Hospitality portfolio (2015)</h2>
+<p>A new way to explore Rockwell Group's hotel and hospitality work.</p>
+<p>Role: Senior product design, Visual design, Responsive web.</p>
+<p>Rockwell Group, an interior design firm, wanted its hospitality projects to invite exploration across many hotel brands. I redesigned the hospitality page, the entry point to its restaurants, lobbies, stages and other spaces, around a modular grid. Stark, minimal styling kept the imagery and stories in front.</p>
+<ul><li>A modular grid of brands that works at every breakpoint</li><li>A dark landing page that hands off to light detail pages, for contrast</li><li>Project detail pages that lead with photography and story</li></ul>
+<h2>Contact</h2>
+<p><a href="mailto:micahmicahdesign@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/micahburger/">LinkedIn</a></p>
+<h2>Pages</h2>
+<ul><li><a href="/">Home</a>: Micah Lindenberger, product designer. Case studies, prototypes and work history.</li><li><a href="/project/rentspree">RentSpree</a>: Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.</li><li><a href="/project/applicant-experience/">Applicant experience</a>: The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.</li><li><a href="/project/opendoor">Opendoor</a>: I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.</li><li><a href="/project/lincoln">Lincoln.com</a>: I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.</li><li><a href="/project/infinity">Infinity Thermostat</a>: The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.</li><li><a href="/project/archive">Archive</a>: Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.</li></ul>
+</div></div>
     <!-- blocking="render": the first paint waits for the app, so a page
          transition's snapshot of this page is the page, not an empty #root
          (main.tsx says more). Browsers that don't know

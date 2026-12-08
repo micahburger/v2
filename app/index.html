@@ -25,6 +25,20 @@
         }
       })();
     </script>
+    <!-- The reading copy (src/data/reading.ts): the page's words, written
+         into #root at build for crawlers and agents that don't run
+         scripts. main.tsx replaces it as the app starts; this hides it
+         before then, so a visitor with scripts on never sees it, while
+         one without them gets it as the page. The class is set here, in
+         <head>, so it's in place before the body is parsed. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .js .reading {
+        display: none;
+      }
+    </style>
     <!-- Page transitions, the script half (the CSS half is "page
          transitions" in src/styles/global.css). Tags the cross-document View
          Transition with the way you're going, so the CSS moves the right

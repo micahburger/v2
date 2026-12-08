@@ -25,6 +25,20 @@
         }
       })();
     </script>
+    <!-- The reading copy (src/data/reading.ts): the page's words, written
+         into #root at build for crawlers and agents that don't run
+         scripts. main.tsx replaces it as the app starts; this hides it
+         before then, so a visitor with scripts on never sees it, while
+         one without them gets it as the page. The class is set here, in
+         <head>, so it's in place before the body is parsed. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .js .reading {
+        display: none;
+      }
+    </style>
     <!-- Page transitions, the script half (the CSS half is "page
          transitions" in src/styles/global.css). Tags the cross-document View
          Transition with the way you're going, so the CSS moves the right
@@ -67,6 +81,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/markdown" href="/project/lincoln.md" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://micahburger.com/project/lincoln","name":"Lincoln · Micah Lindenberger","description":"I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.","author":{"@type":"Person","@id":"https://micahburger.com/#person","name":"Micah Lindenberger"}}</script>
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <!-- Only the weights the CSS actually asks for. A weight that isn't loaded
          gets synthesised by the browser (smeared bold, slanted fake italic),
@@ -100,11 +116,40 @@
       data-domains="micahburger.com"
       data-exclude-search="true"
     ></script>
-    <script type="module" blocking="render" crossorigin src="/assets/index-D1xJPkwt.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-5jgtW_SS.css">
+    <script type="module" blocking="render" crossorigin src="/assets/index-0vw2cg1T.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bl8dJHbx.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="reading">
+<h1>Redesign of Lincoln’s Build and Price</h1>
+<p>Lincoln.com needed a new way to introduce shoppers to Lincoln’s latest luxury lineup. At the center was Build and Price, one of the most visited parts of the site, where shoppers configure their own Lincoln and see what it costs.</p>
+<p>Working with a small digital team, I redesigned Build and Price as a responsive experience that made pricing and the essentials easy to follow, with customizing the car as the hero.</p>
+<ul><li>Objective: Make building and pricing a Lincoln simple on any screen, and as considered as the brand.</li><li>Role: Art direction and product design, shared with Natalie Cho.</li><li>Outcome: In A/B testing against the legacy experience, engagement and vehicle purchase rates rose.</li></ul>
+<p>Build and Price on desktop and mobile.</p>
+<h2>What buyers needed</h2>
+<p>We ran several rounds of user testing to understand what motivates a buyer. Three needs came up.</p>
+<h3>Clear pricing</h3>
+<p>Buyers wanted a cost structure they could see through: what the car costs, what each option adds, and what that means each month.</p>
+<h3>Features of their choosing</h3>
+<p>Buyers valued being able to add the specific features they wanted to their car.</p>
+<h3>Delivery to their door</h3>
+<p>Once the car was built, buyers wanted the option to schedule delivery to their home.</p>
+<h3>Designed around those three</h3>
+<p>The redesign took on each point of friction: pricing laid out line by line, a clear choice at every step, and delivery at home as part of the journey. In A/B testing against the legacy experience, it raised engagement and vehicle purchase rates.</p>
+<h2>Start on the web, finish on a phone</h2>
+<p>The new Build and Price worked across devices, so a shopper could start a build on the web and carry on with it on mobile.</p>
+<p>On mobile, a progressive dropdown moves between the steps, so shoppers can go back to add or edit a feature, or change the model, at any point.</p>
+<p>Accessories and the build summary on desktop, and the same build on a phone.</p>
+<h2>A style guide built for accessibility</h2>
+<p>A core part of the work was a comprehensive, accessibility-focused style guide, which we turned into a component library for the key screens and the detail pages.</p>
+<h3>Lincoln style guide and components</h3>
+<h3>An interactive guide</h3>
+<p>I led a junior designer in making the guide interactive, with its animations, hover states and transitions. We worked with marketing, art directors and copywriters to plan a cohesive launch.</p>
+<h2>Contact</h2>
+<p><a href="mailto:micahmicahdesign@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/micahburger/">LinkedIn</a></p>
+<h2>Pages</h2>
+<ul><li><a href="/">Home</a>: Micah Lindenberger, product designer. Case studies, prototypes and work history.</li><li><a href="/project/rentspree">RentSpree</a>: Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.</li><li><a href="/project/applicant-experience/">Applicant experience</a>: The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.</li><li><a href="/project/opendoor">Opendoor</a>: I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.</li><li><a href="/project/lincoln">Lincoln.com</a>: I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.</li><li><a href="/project/infinity">Infinity Thermostat</a>: The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.</li><li><a href="/project/archive">Archive</a>: Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.</li></ul>
+</div></div>
     <!-- blocking="render": the first paint waits for the app, so a page
          transition's snapshot of this page is the page, not an empty #root
          (main.tsx says more). Browsers that don't know
