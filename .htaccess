@@ -31,17 +31,25 @@
 
 # ---- the site as text, for agents ----
 # The Markdown twins, llms.txt and llms-full.txt (app/src/data/reading.ts).
-# Served as UTF-8 text so the curly quotes survive. Kept out of search
-# results (noindex) because each is a copy of a page that is in them: a
-# search should land a person on the page, not its text version. noindex
-# only stops listing; agents and crawlers still read the files.
+# Served as UTF-8 text so the curly quotes survive. The charset is set in
+# the Content-Type header itself: Hostinger's server (LiteSpeed) ignored
+# AddCharset and sent a bare text/markdown (checked live 2026-12-07).
+# Kept out of search results (noindex) because each is a copy of a page
+# that is in them: a search should land a person on the page, not its text
+# version. noindex only stops listing; agents and crawlers still read the
+# files.
 # A page and its twin share an address (see the Accept rules below), so
 # both say Vary: Accept, and a cache never hands one to the other's asker.
 AddType text/markdown .md
-AddCharset utf-8 .md .txt
 <IfModule mod_headers.c>
   <FilesMatch "\.md$|^llms(-full)?\.txt$">
     Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "^llms(-full)?\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
   </FilesMatch>
   <FilesMatch "\.(html|md)$">
     Header merge Vary Accept
