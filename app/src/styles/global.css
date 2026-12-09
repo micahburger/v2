@@ -2238,11 +2238,14 @@ p.cs-body {
   letter-spacing: 0;
 }
 
+/* Desktop only (Micah, 2026-12-08). On phones it sat bottom right, on top
+   of the back-to-top button, and the lab is for comparing takes at a
+   desk anyway. Hidden rather than moved: the picks still come through
+   the query string (?palette=, ?outcomes=…), so a lab link opened on a
+   phone shows the same take, just without the switcher. */
 @media (max-width: 900px) {
   .lab {
-    left: auto;
-    right: 16px;
-    justify-items: end;
+    display: none;
   }
 }
 
