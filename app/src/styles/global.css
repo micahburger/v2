@@ -1321,9 +1321,11 @@ button {
 }
 
 /* Without backdrop-filter the see-through fill would leave the label
-   over whatever scrolls under it, so fall back to the solid chip. */
+   over whatever scrolls under it, so fall back to the solid chip. The
+   back-to-top button wears the same glass and shares the fallback. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .cs-home {
+  .cs-home,
+  .to-top {
     background: var(--chip);
   }
 }
@@ -2131,10 +2133,17 @@ p.cs-body {
 }
 
 /* ================= back to top =================
-   Quiet on purpose: a plain --chip shade, no outline (Micah doesn't want
-   strokes on these). On dark palettes --chip is built from --page, so it
-   follows the scroll shift on the same 0.9s clock as the background. Arrives with the ds
-   enter curve, leaves faster on the exit curve. */
+   The same frosted glass as the Back pill (Micah, 2026-12-08), from the
+   shared --glass-* tokens, so the two floating controls match and one
+   edit restyles both. It floats over everything as the page scrolls,
+   which is exactly where glass earns its keep: the page and pictures
+   show through instead of being cut out by a solid disc. No outline
+   (Micah doesn't want strokes on these), just the sheen and edge catch.
+   On dark palettes the fill is built from --page, so it still follows
+   the scroll shift on the same 0.9s clock as the background (the
+   background-color transition below runs on the fill, the sheen's
+   gradient sits on top). Arrives with the ds enter curve, leaves faster
+   on the exit curve. */
 
 .to-top {
   position: fixed;
@@ -2146,7 +2155,10 @@ p.cs-body {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--chip);
+  background: var(--glass-sheen), var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
   color: var(--ink);
   opacity: 0;
   transform: translateY(12px);
