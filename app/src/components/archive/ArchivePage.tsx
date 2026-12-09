@@ -27,7 +27,7 @@ export default function ArchivePage() {
     document.documentElement.dataset.palette = lab.palette;
   }, [lab.palette]);
   return (
-    <CaseShell name={archive.title} title={archive.title} labKeys={ARCHIVE_LAB} lab={lab} setLab={setLab}>
+    <CaseShell slug="archive" name={archive.title} title={archive.title} labKeys={ARCHIVE_LAB} lab={lab} setLab={setLab}>
       <ArchiveScroll archive={archive} />
     </CaseShell>
   );

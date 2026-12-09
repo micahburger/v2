@@ -5,6 +5,7 @@ import LabPanel from "./LabPanel";
 import SiteFooter from "./SiteFooter";
 import BackToTop from "./BackToTop";
 import { markReturnHome } from "../homeScroll";
+import { track } from "../analytics";
 
 /**
  * The frame every case study page shares: the locked Back to home pill, the
@@ -18,6 +19,7 @@ import { markReturnHome } from "../homeScroll";
  * and main.tsx set both before the first paint).
  */
 export default function CaseShell({
+  slug,
   name,
   title,
   labKeys,
@@ -25,6 +27,8 @@ export default function CaseShell({
   setLab,
   children,
 }: {
+  /** The page's /project/<slug>, for the analytics event. */
+  slug: string;
   /** Short name, for the document title. */
   name: string;
   title: ReactNode;
@@ -38,6 +42,7 @@ export default function CaseShell({
   // in the page, case study blocks and the Archive's alike.
   const main = useRef<HTMLElement>(null);
   useReveal(main);
+  useFinished(main, slug);
 
   // The ds's "{Project} · Micah Lindenberger", with a middle dot for the
   // dash (no em dashes anywhere, titles included).
@@ -106,4 +111,41 @@ export default function CaseShell({
       {labKeys.length > 0 && <LabPanel keys={labKeys} lab={lab} setLab={setLab} />}
     </div>
   );
+}
+
+/**
+ * Umami's "Finished case study" (analytics.ts): sent once per page view,
+ * when the page's last block (the last data-reveal in it, which every case
+ * study block and the Archive's previews carry) has come a quarter of the
+ * way up the screen. That's reading to the end, not just landing on the
+ * footer with a fling of the scrollbar, without asking anyone to scroll
+ * past the very last line.
+ *
+ * The footer is watched too: a jump to the bottom (End, the scrollbar)
+ * can land past the last block without it ever counting as on screen, and
+ * the observer only reports changes. Being at the footer means having gone
+ * past it.
+ *
+ * Only marked done once the event went: if Umami was blocked or hadn't
+ * loaded yet, the observer stays and tries again the next time the block
+ * comes into view. The applicant experience page is plain HTML and has its
+ * own copy of this, as a script in its index.html.
+ */
+function useFinished(main: React.RefObject<HTMLElement>, slug: string) {
+  useEffect(() => {
+    const blocks = main.current?.querySelectorAll("[data-reveal]");
+    const last = blocks?.[blocks.length - 1];
+    const footer = main.current?.parentElement?.querySelector("footer");
+    if (!last || !("IntersectionObserver" in window)) return;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        if (track("Finished case study", { project: slug })) seen.disconnect();
+      },
+      { rootMargin: "0px 0px -25% 0px" },
+    );
+    seen.observe(last);
+    if (footer) seen.observe(footer);
+    return () => seen.disconnect();
+  }, [main, slug]);
 }

@@ -3,6 +3,7 @@ import { featured, type Featured, type Media, type Slide } from "../data/site";
 import { useOnScreen } from "../hooks";
 import { relativeOffset, useCarousel } from "../carousel";
 import CarouselDots from "./CarouselDots";
+import { track, umamiEvent } from "../analytics";
 
 const NEW_TAB = { target: "_blank", rel: "noreferrer" } as const;
 
@@ -28,6 +29,21 @@ function linkTo(href: string | undefined) {
 }
 
 const isLocal = (href: string | undefined) => !!href?.startsWith("/");
+
+/** What Umami's "Open case study" says about a click (analytics.ts): the
+ *  row's id as `project`, and for a link to one of the Archive's projects
+ *  (/project/archive#wwe) its anchor as `entry`. Every featured row counts,
+ *  Lattice (a separate site) included: from the homepage it's a project
+ *  opened like the rest. */
+function opened(project: string, href: string | undefined): Record<string, string> {
+  const entry = href?.split("#")[1];
+  return entry ? { project, entry } : { project };
+}
+
+/** The same, as the attributes Umami's click listener reads. None on a
+ *  link that goes nowhere. */
+const openEvent = (project: string, href: string | undefined) =>
+  href ? umamiEvent("Open case study", opened(project, href)) : {};
 
 /**
  * Featured projects as the live site lays them out: one row per project,
@@ -86,7 +102,7 @@ function Row({ project }: { project: Featured }) {
       <p className="featured__text">
         {project.href ? (
           // Only the name links; the rest of the paragraph is reading matter.
-          <a className="featured__name u-line" {...linkTo(project.href)}>
+          <a className="featured__name u-line" {...linkTo(project.href)} {...openEvent(project.id, project.href)}>
             {project.name}
             {!isLocal(project.href) && <span className="visually-hidden"> (opens in a new tab)</span>}
           </a>
@@ -94,10 +110,16 @@ function Row({ project }: { project: Featured }) {
           <span className="featured__name">{project.name}</span>
         )}
         {project.rest}
-        {project.group && <GroupLinks links={project.group} />}
+        {project.group && <GroupLinks project={project.id} links={project.group} />}
       </p>
       <div className="featured__side">
-        <MediaView media={project.media} href={project.href} label={project.name} corner={!!project.href} />
+        <MediaView
+          media={project.media}
+          project={project.id}
+          href={project.href}
+          label={project.name}
+          corner={!!project.href}
+        />
       </div>
     </li>
   );
@@ -107,12 +129,12 @@ function Row({ project }: { project: Featured }) {
  *  projects (Archive). Links follow the same rule as a row's name: a page
  *  on this site (the Archive's anchors, since 2026-11-11) opens in place,
  *  anything else in a new tab. */
-function GroupLinks({ links }: { links: { label: string; href: string }[] }) {
+function GroupLinks({ project, links }: { project: string; links: { label: string; href: string }[] }) {
   return (
     <>
       {links.map((link, i) => (
         <span key={link.href}>
-          <a className="u-line" {...linkTo(link.href)}>
+          <a className="u-line" {...linkTo(link.href)} {...openEvent(project, link.href)}>
             {link.label}
             {!isLocal(link.href) && <span className="visually-hidden"> (opens in a new tab)</span>}
           </a>
@@ -133,23 +155,33 @@ const CORNER = (
 
 function MediaView({
   media,
+  project,
   href,
   label,
   corner,
 }: {
   media: Media;
+  /** The row's id, for the Umami event. */
+  project: string;
   href?: string;
   label: string;
   corner: boolean;
 }) {
   if (media.kind === "carousel" && media.images.length > 1) {
-    return <Carousel images={media.images} href={href} label={label} corner={corner} />;
+    return <Carousel images={media.images} project={project} href={href} label={label} corner={corner} />;
   }
   const src = media.kind === "image" ? media.src : media.images[0].src;
   return (
     // Same destination as the name link, so it's kept out of the tab order
     // and the accessibility tree: one stop per project, not two.
-    <a className="featured__media" {...linkTo(href)} tabIndex={-1} aria-hidden="true" draggable={false}>
+    <a
+      className="featured__media"
+      {...linkTo(href)}
+      {...openEvent(project, href)}
+      tabIndex={-1}
+      aria-hidden="true"
+      draggable={false}
+    >
       <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />
       {corner && CORNER}
     </a>
@@ -158,11 +190,13 @@ function MediaView({
 
 function Carousel({
   images,
+  project,
   href,
   label,
   corner,
 }: {
   images: Slide[];
+  project: string;
   /** The row's link; a slide's own href wins (Archive). */
   href?: string;
   label: string;
@@ -179,6 +213,18 @@ function Carousel({
   const c = useCarousel({ count: slides.length, active: onScreen });
   const shown = c.activeIndex % real;
 
+  // The slide's link, counted from its own click handler rather than a
+  // data-umami-event attribute: Umami's listener runs before the stage's
+  // onClickCapture can swallow the click that ends a drag, so an attribute
+  // would count every swipe as an open (analytics.ts says more). A
+  // swallowed click never gets here.
+  const target = images[shown].href ?? href;
+  const link = linkTo(target);
+  const open = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if ("onClick" in link && link.onClick) link.onClick(e);
+    if (target) track("Open case study", opened(project, target));
+  };
+
   return (
     <div
       ref={rowRef}
@@ -189,7 +235,8 @@ function Carousel({
     >
       <a
         className="featured__media"
-        {...linkTo(images[shown].href ?? href)}
+        {...link}
+        onClick={open}
         tabIndex={-1}
         aria-hidden="true"
         draggable={false}

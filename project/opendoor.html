@@ -103,21 +103,51 @@
          the homepage, each case study's built copy and the Archive. The
          applicant experience page and its screens/ and styleguide/ pages
          are plain HTML with their own copy of this tag; change one, change
-         all four.
-         data-domains counts micahburger.com only, so local previews and the
-         dev server never add visits. data-exclude-search drops the query
-         string: the lab writes ?palette=…&shift=… into the address on every
-         load, which would otherwise split each page into a dozen entries
-         and could count the rewrite as a second view. -->
+         all four (theirs have no before-send: those pages never rewrite
+         their address).
+         data-domains counts micahburger.com and www.micahburger.com only,
+         so localhost, the dev server and preview hosts never add visits.
+         The query string is kept (2026-12-08): data-exclude-search used to
+         drop it, which also threw away ?utm_source=… on every shared link.
+         Umami files the path and the query separately, so the lab's
+         ?palette=…&shift=… doesn't split a page into many entries in the
+         Pages report. What it would do is count a second view: Umami takes
+         every history.replaceState to a new address as a new page, and the
+         lab rewrites the query whenever a take changes (the Archive's
+         skipper rewrites the #anchor too). umamiBeforeSend, just below,
+         drops a page view whose path is the one already counted, so only a
+         real page load counts. (The lab's rewrite on load happens before
+         Umami sends the first view, so that one was never a problem.) It
+         is a plain function, not async: Umami holds a tagged link's
+         navigation until a before-send's promise settles, and this must
+         never delay a click.
+         Click events: data-umami-event attributes on the links, and
+         src/analytics.ts for the rest. -->
+    <script>
+      (function () {
+        var counted = null;
+        window.umamiBeforeSend = function (type, payload) {
+          try {
+            // Page views are "event"s without a name; named events and
+            // anything else go through untouched.
+            if (type !== "event" || payload.name) return payload;
+            var path = new URL(payload.url, location.href).pathname;
+            if (path === counted) return null;
+            counted = path;
+          } catch (_) {}
+          return payload;
+        };
+      })();
+    </script>
     <script
       defer
       src="https://cloud.umami.is/script.js"
       data-website-id="1c6a645b-c4a8-47e8-8664-84b27a431215"
-      data-domains="micahburger.com"
-      data-exclude-search="true"
+      data-domains="micahburger.com,www.micahburger.com"
+      data-before-send="umamiBeforeSend"
     ></script>
-    <script type="module" blocking="render" crossorigin src="/assets/index-DRIeA_wd.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DQ_3Fdfg.css">
+    <script type="module" blocking="render" crossorigin src="/assets/index-BHnzX5pR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DWaDMp90.css">
   </head>
   <body>
     <div id="root"><div class="reading">

@@ -4,6 +4,7 @@ import { CASE_LAB, LabState, useLab } from "../lab";
 import BeforeAfter from "./BeforeAfter";
 import Slideshow from "./Slideshow";
 import CaseShell from "./CaseShell";
+import { projectSlug, umamiEvent } from "../analytics";
 
 /**
  * A case study page, /project/<slug>: the title, then the study's blocks in
@@ -26,7 +27,14 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   // The bar, title, footer and lab pill are CaseShell's, shared with the
   // Archive since 2026-11-11.
   return (
-    <CaseShell name={study.name} title={study.title} labKeys={hasLab ? CASE_LAB : []} lab={lab} setLab={setLab}>
+    <CaseShell
+      slug={study.slug}
+      name={study.name}
+      title={study.title}
+      labKeys={hasLab ? CASE_LAB : []}
+      lab={lab}
+      setLab={setLab}
+    >
       {study.blocks.map((block, i) => (
         <section
           key={i}
@@ -34,14 +42,14 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
           data-reveal
           className={`cs-block cs-block--${block.kind} ${(block.kind === "heading" && block.ruled) || block.kind === "results" ? "cs-block--ruled" : ""} wrap`}
         >
-          <BlockView block={block} outcomes={lab.outcomes} />
+          <BlockView block={block} slug={study.slug} outcomes={lab.outcomes} />
         </section>
       ))}
     </CaseShell>
   );
 }
 
-function BlockView({ block, outcomes }: { block: Block; outcomes: LabState["outcomes"] }) {
+function BlockView({ block, slug, outcomes }: { block: Block; slug: string; outcomes: LabState["outcomes"] }) {
   switch (block.kind) {
     case "intro":
       return (
@@ -135,7 +143,7 @@ function BlockView({ block, outcomes }: { block: Block; outcomes: LabState["outc
               <p key={p}>{p}</p>
             ))}
             {block.cta && (
-              <a className="cs-cta" href={block.cta.href}>
+              <a className="cs-cta" href={block.cta.href} {...ctaEvent(block.cta.href, slug)}>
                 {block.cta.label}
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -330,4 +338,16 @@ function retryOnce(e: React.SyntheticEvent<HTMLImageElement>) {
   const url = new URL(img.currentSrc || img.src, window.location.href);
   url.searchParams.set("retry", "1");
   img.src = url.toString();
+}
+
+/** The Umami event a chapter's CTA sends (analytics.ts). One to another
+ *  case study here (RentSpree's applicant chapter, on to the applicant
+ *  experience page) is "Open case study", like a homepage row, with `from`
+ *  saying which study it was opened from; anything else on this site has
+ *  no event. One to another site (none yet: a live prototype, say) is
+ *  "Outbound link", with the study it left from as `project`. */
+function ctaEvent(href: string, from: string) {
+  if (!href.startsWith("/")) return umamiEvent("Outbound link", { project: from });
+  const project = projectSlug(href);
+  return project ? umamiEvent("Open case study", { project, from }) : {};
 }

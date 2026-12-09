@@ -22,8 +22,12 @@
 <link rel="stylesheet" href="css/styles.css?v=20261111e" />
 <link rel="stylesheet" href="css/product.css?v=20261110b" />
   <!-- Visitor counts (Umami Cloud), the same tag as v2's app/index.html;
-       change one, change all four. See the note there. -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="1c6a645b-c4a8-47e8-8664-84b27a431215" data-domains="micahburger.com" data-exclude-search="true"></script>
+       change one, change all four. See the note there. A separate copy:
+       these plain HTML pages can't share that file. Unlike it, no
+       before-send: nothing here rewrites the address, so there's no second
+       view to drop. The "Finished case study" event is the script after the
+       footer. -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1c6a645b-c4a8-47e8-8664-84b27a431215" data-domains="micahburger.com,www.micahburger.com"></script>
 </head>
 <body>
 
@@ -247,6 +251,31 @@
   <footer class="site-footer">
     <a href="/">Micahburger.com</a>
   </footer>
+
+  <!-- "Finished case study" for Umami, the same event the React case
+       studies send from CaseShell.tsx: once per page view, when the last
+       section (#close) comes a quarter of the way up the screen, or the
+       footer does (a jump to the bottom can skip #close entirely). Umami may
+       be blocked or not loaded yet, so the call is guarded; if it wasn't
+       there the observer keeps watching and tries again next time. -->
+  <script>
+    (function () {
+      var last = document.getElementById("close");
+      if (!last || !("IntersectionObserver" in window)) return;
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        try {
+          if (window.umami && typeof window.umami.track === "function") {
+            window.umami.track("Finished case study", { project: "applicant-experience" });
+            seen.disconnect();
+          }
+        } catch (_) {}
+      }, { rootMargin: "0px 0px -25% 0px" });
+      seen.observe(last);
+      var footer = document.querySelector(".site-footer");
+      if (footer) seen.observe(footer);
+    })();
+  </script>
 
   <div class="v1-sheet" id="v1-sheet" inert>
     <button type="button" class="v1-sheet-close" id="v1-sheet-close" aria-label="Close">

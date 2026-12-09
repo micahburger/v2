@@ -279,10 +279,12 @@ export const disciplines = [
 
 /** Footer links. Shop is Corner Bodega's own site now, and Illustration
  *  was dropped (Micah, 2026-11-07). Everything but Home leaves for another
- *  site, so those open in a new tab, like the featured projects. */
+ *  site, so those open in a new tab, like the featured projects. `event`
+ *  is the Umami event a click sends (analytics.ts); the contact sentence's
+ *  LinkedIn link sends the same one. */
 export const footerLinks = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "https://cornerbodega.pub/", external: true },
   { label: "Insta", href: "https://www.instagram.com/micahburger/", external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/micahburger/", external: true },
+  { label: "LinkedIn", href: contact.linkedin, external: true, event: "LinkedIn click" },
 ];

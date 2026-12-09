@@ -3,6 +3,7 @@ import { useSectionStage } from "./hooks";
 import { useHomeScroll } from "./homeScroll";
 import { HOME_LAB, useLab } from "./lab";
 import { contact, statement } from "./data/site";
+import { umamiEvent } from "./analytics";
 import LabPanel from "./components/LabPanel";
 import FeaturedProjects from "./components/FeaturedProjects";
 import ClientQuilt from "./components/ClientQuilt";
@@ -71,9 +72,11 @@ export default function App() {
         <section className="contact wrap" data-stage="3">
           <p className="contact__text">
             Thanks for exploring my work! You’ve got questions? I’ve got answers. Reach out{" "}
-            <a href={`mailto:${contact.email}`}>via email</a>. Want to know more about my story?
-            Check out my{" "}
-            <a href={contact.linkedin} target="_blank" rel="noreferrer">
+            <a href={`mailto:${contact.email}`} {...umamiEvent("Email click")}>
+              via email
+            </a>
+            . Want to know more about my story? Check out my{" "}
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" {...umamiEvent("LinkedIn click")}>
               LinkedIn
             </a>
             .

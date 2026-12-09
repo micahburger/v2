@@ -403,11 +403,35 @@ One system for how things move, in `app/src/styles/global.css`:
 - **Analytics is Umami Cloud** (2026-11-13, Micah's account, no cookies, so
   no consent banner). The tag lives in `app/index.html` and, as copies, in
   the applicant experience's three plain HTML pages; change one, change
-  all four. It counts micahburger.com only (`data-domains`) and drops
-  query strings (`data-exclude-search`, because the lab rewrites the
-  address on every load). Umami discards headless browsers as bots, and
-  Micah's own Chrome blocks the script, so neither shows up in the
-  dashboard; test with a normal browser window that isn't his.
+  all four. It counts micahburger.com and www only (`data-domains`), so
+  localhost and preview hosts add nothing.
+  - **Query strings are kept** (since 2026-12-08), so UTM links
+    (`?utm_source=…`) are tracked; `data-exclude-search` is gone. Umami
+    files the path and the query apart, so the lab's `?palette=…` doesn't
+    split the Pages report. It would count a second view whenever the lab
+    or the Archive's skipper rewrites the address (Umami treats every
+    `replaceState` as a new page), so `umamiBeforeSend` in `app/index.html`
+    drops a page view for the path already counted. It must stay a plain
+    function: Umami holds a tagged link's navigation until an async
+    before-send settles. The applicant pages never rewrite their address
+    and have no before-send.
+  - **Events**: Email click, LinkedIn click, Open case study (`project`;
+    plus `entry` for an Archive anchor, `from` for a study-to-study CTA),
+    Outbound link (`project`; only fires once a CTA points off-site) and
+    Finished case study (`project`, once per view, when the last block or
+    the footer is reached: `useFinished` in `CaseShell.tsx`, and its own
+    script in the applicant experience page). There's no résumé or Next
+    project link to tag.
+  - Links carry `data-umami-event` attributes (`umamiEvent` in
+    `src/analytics.ts`; footer links take an `event` field in `site.ts`).
+    The featured carousels are the exception: Umami's click listener runs
+    before the carousel can swallow the click that ends a drag, so they
+    call `track` from their own click handler instead (analytics.ts says
+    more). `track` never throws and checks Umami is there.
+  - Umami discards headless browsers as bots, and Micah's own Chrome
+    blocks the script, so neither shows up in the dashboard; test with a
+    normal browser window that isn't his. Locally, swap in a stub
+    `window.umami = { track: … }` to see the calls.
 - Weights: only Poppins 400/500, Satoshi 700 (the name eyebrow, from Fontshare)
   and Plex Mono 400 (lab panel) are loaded. Another weight gets synthesised.
 - Logos in the hover card must have transparent backgrounds: the black is

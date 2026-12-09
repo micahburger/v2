@@ -1,4 +1,5 @@
 import { contact, disciplines, footerLinks } from "../data/site";
+import { umamiEvent } from "../analytics";
 
 const LOCATION = "New York, New York";
 const TAGLINE = "Designing machines & systems since 2005";
@@ -39,6 +40,7 @@ export default function SiteFooter() {
                 className="footer-signoff__link"
                 href={link.href}
                 {...("external" in link ? { target: "_blank", rel: "noreferrer" } : {})}
+                {...("event" in link && link.event ? umamiEvent(link.event) : {})}
               >
                 {link.label}
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -64,7 +66,9 @@ export default function SiteFooter() {
           disciplines, credit under the links. */}
       <div className="footer-signoff__base grid">
         <p>{LOCATION}</p>
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={`mailto:${contact.email}`} {...umamiEvent("Email click")}>
+          {contact.email}
+        </a>
         <p>{CREDIT}</p>
       </div>
     </footer>
