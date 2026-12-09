@@ -231,18 +231,32 @@
      would read as grime; a lift of the ink on the dark ones, where white
      frost would glow.
 
-     The fill is lighter than --chip on purpose: the blur and the
-     saturate do the work of separating it, and an opaque fill would just
-     be the old pill again. saturate keeps colour passing underneath from
-     going grey, which is what makes it read as glass and not frosted
-     plastic. The edge is a 1px highlight on the top edge only, where
-     light would catch, not an outline all round (Micah doesn't want
-     strokes on these). The shadow is tinted with the page's own dark
-     (--black is the text colour, so on light palettes it's the darkest
-     brown in the palette) so it lifts the pill without a grey smudge. */
-  --glass-fill: rgba(255, 255, 255, 0.68);
-  --glass-blur: blur(20px) saturate(180%) brightness(1.06);
-  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+     What makes it read as glass is seeing what's behind it, so the blur
+     is light and the fill is thin. The first version (20px blur, a fill
+     at 60-70%) wiped everything behind into one flat tone, and Micah
+     could barely tell it was glass (2026-12-08): over a paragraph it was
+     just a grey pill. At 5px, lines of text and the edges of screens
+     stay as soft shapes moving under it. brightness() then pushes what's
+     behind away from the label's colour (lighter here, darker on the
+     dark palettes), which is what keeps the label legible with so little
+     fill. saturate keeps colour passing underneath from going grey.
+
+     --glass-sheen is the light falling on it: brighter across the top,
+     fading down, the way a curved pane catches a lamp overhead. The edge
+     is a bright 1px catch on the top edge and a faint one on the bottom,
+     inset, not an outline all round (Micah doesn't want strokes on
+     these). The shadow is tinted with the page's own dark (--black is the
+     text colour, so on light palettes it's the darkest brown in the
+     palette) so it lifts the pill without a grey smudge. */
+  --glass-fill: rgba(255, 255, 255, 0.4);
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.15) 60%,
+    rgba(255, 255, 255, 0.25)
+  );
+  --glass-blur: blur(5px) saturate(180%) brightness(1.15);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
   --glass-shadow:
     0 1px 2px color-mix(in srgb, var(--black) 6%, transparent),
     0 8px 24px -10px color-mix(in srgb, var(--black) 22%, transparent);
@@ -258,19 +272,25 @@
      (so it also follows the scroll shift) stays in the palette. */
   --chip: color-mix(in srgb, var(--ink) 14%, var(--page));
 
-  /* Dark glass: smoked, not frosted. A see-through ink lift alone (tried
-     first, 16% of --ink over nothing) turned milky over the bright
-     Lincoln screens and the light label all but vanished, so the fill
-     is the page's own dark lifted a little past --chip, at 72%, and
-     brightness() dims whatever passes under it. Over the bare page the
-     two land about where --chip does, so the pill doesn't go quieter
-     with nothing behind it; over a white screen it still holds the label
-     above 4.5:1. The highlight is the text colour at low strength; pure
-     white read as a chrome rim. The shadow is plain black, since the
-     page is too dark to tint one from. */
-  --glass-fill: color-mix(in srgb, color-mix(in srgb, var(--ink) 18%, var(--page)) 72%, transparent);
-  --glass-blur: blur(20px) saturate(160%) brightness(0.8);
-  --glass-edge: inset 0 1px 0 color-mix(in srgb, var(--black) 12%, transparent);
+  /* Dark glass: smoked. A see-through ink lift alone (16% of --ink over
+     nothing, the very first try) turned milky over the bright Lincoln
+     screens and the light label all but vanished. Making the fill
+     mostly solid fixed that but hid the glass (see above), so now the
+     fill is thin, a lift of the page at 40%, and brightness(0.6) does
+     the darkening instead: a white screen under it comes out a mid grey,
+     still blurred but dim enough that the label reads. The sheen is a
+     white wash, strongest at the top, and the top-edge catch is brighter
+     than the bottom one, so it reads as a lit pane and not a hole. The
+     shadow is plain black, since the page is too dark to tint one from. */
+  --glass-fill: color-mix(in srgb, color-mix(in srgb, var(--ink) 10%, var(--page)) 40%, transparent);
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.03)
+  );
+  --glass-blur: blur(5px) saturate(170%) brightness(0.6);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
   --glass-shadow:
     0 1px 2px rgba(0, 0, 0, 0.2),
     0 10px 28px -10px rgba(0, 0, 0, 0.55);
@@ -1288,7 +1308,7 @@ button {
   gap: 6px;
   padding: 8px 14px 8px 10px;
   border-radius: 999px;
-  background: var(--glass-fill);
+  background: var(--glass-sheen), var(--glass-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-edge), var(--glass-shadow);
