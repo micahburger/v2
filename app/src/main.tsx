@@ -5,6 +5,7 @@ import App from "./App";
 import CaseStudyPage from "./components/CaseStudy";
 import ArchivePage from "./components/archive/ArchivePage";
 import { caseStudyFor } from "./data/caseStudies";
+import { watchEngagement } from "./engaged";
 import { readLab } from "./lab";
 import "./styles/global.css";
 
@@ -52,3 +53,6 @@ const page = isArchive ? <ArchivePage /> : study ? <CaseStudyPage study={study} 
 // render-blocking, so the first paint waits for it where browsers allow.
 const root = ReactDOM.createRoot(document.getElementById("root")!);
 flushSync(() => root.render(<React.StrictMode>{page}</React.StrictMode>));
+
+// After the render, so counting never holds up the first paint.
+watchEngagement();

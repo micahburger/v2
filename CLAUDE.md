@@ -415,13 +415,22 @@ One system for how things move, in `app/src/styles/global.css`:
     function: Umami holds a tagged link's navigation until an async
     before-send settles. The applicant pages never rewrite their address
     and have no before-send.
-  - **Events**: Email click, LinkedIn click, Open case study (`project`;
+  - **Events**: Engaged visit, Email click, LinkedIn click, Open case study (`project`;
     plus `entry` for an Archive anchor, `from` for a study-to-study CTA),
     Outbound link (`project`; only fires once a CTA points off-site) and
     Finished case study (`project`, once per view, when the last block or
     the footer is reached: `useFinished` in `CaseShell.tsx`, and its own
     script in the applicant experience page). There's no résumé or Next
     project link to tag.
+  - **Engaged visit is the count of people** (2026-12-12). Visitors and
+    views are mostly bots: the week before, all 64 visitors were Chrome on
+    a laptop, 2s a visit. It fires once per page view after 10 seconds in
+    view plus a real input (pointer, finger, wheel or key; not scroll,
+    which scripts cause), and Finished case study waits for the same rule:
+    `src/engaged.ts`, with a copy in the applicant experience page's
+    script. Nothing is stored between pages, so one visit can send several:
+    read it by visitors, not by events. Finished counts from before this
+    went live aren't comparable.
   - Links carry `data-umami-event` attributes (`umamiEvent` in
     `src/analytics.ts`; footer links take an `event` field in `site.ts`).
     The featured carousels are the exception: Umami's click listener runs

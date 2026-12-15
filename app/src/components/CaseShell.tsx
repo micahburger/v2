@@ -6,6 +6,7 @@ import SiteFooter from "./SiteFooter";
 import BackToTop from "./BackToTop";
 import { markReturnHome } from "../homeScroll";
 import { track } from "../analytics";
+import { whenEngaged } from "../engaged";
 
 /**
  * The frame every case study page shares: the locked Back to home pill, the
@@ -126,9 +127,10 @@ export default function CaseShell({
  * the observer only reports changes. Being at the footer means having gone
  * past it.
  *
- * Only marked done once the event went: if Umami was blocked or hadn't
- * loaded yet, the observer stays and tries again the next time the block
- * comes into view. The applicant experience page is plain HTML and has its
+ * Reaching the end isn't enough by itself (2026-12-12): crawlers jump
+ * straight there, and the first two "finishes" looked like theirs. The event
+ * waits until the page view is engaged (engaged.ts), which also keeps
+ * trying for a while if Umami hasn't loaded yet. The applicant experience page is plain HTML and has its
  * own copy of this, as a script in its index.html.
  */
 function useFinished(main: React.RefObject<HTMLElement>, slug: string) {
@@ -137,15 +139,20 @@ function useFinished(main: React.RefObject<HTMLElement>, slug: string) {
     const last = blocks?.[blocks.length - 1];
     const footer = main.current?.parentElement?.querySelector("footer");
     if (!last || !("IntersectionObserver" in window)) return;
+    let callOff: (() => void) | undefined;
     const seen = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
-        if (track("Finished case study", { project: slug })) seen.disconnect();
+        seen.disconnect();
+        callOff = whenEngaged(() => track("Finished case study", { project: slug }));
       },
       { rootMargin: "0px 0px -25% 0px" },
     );
     seen.observe(last);
     if (footer) seen.observe(footer);
-    return () => seen.disconnect();
+    return () => {
+      seen.disconnect();
+      callOff?.();
+    };
   }, [main, slug]);
 }

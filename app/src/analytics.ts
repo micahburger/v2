@@ -2,13 +2,14 @@
  * Umami's custom events (2026-12-08), in one place.
  *
  * Umami Cloud's tag (app/index.html) counts page views by itself. On top of
- * that the site sends a handful of named events: Email click, LinkedIn
- * click, Open case study, Outbound link and Finished case study. Most are
- * plain `data-umami-event` attributes on the link, which Umami's own click
+ * that the site sends a handful of named events: Engaged visit, Email
+ * click, LinkedIn click, Open case study, Outbound link and Finished case
+ * study. Most are plain `data-umami-event` attributes on the link, which Umami's own click
  * listener reads, so a link carries its event wherever it's rendered and
  * there's nothing to call. `umamiEvent` builds those attributes; `track`
  * is for the few places an attribute can't do the job (a carousel link, the
- * end-of-page observer).
+ * end-of-page observer). Engaged visit and Finished case study wait until
+ * the visitor has shown they're a person (engaged.ts).
  *
  * Why an attribute can't always do it: Umami listens for clicks on the
  * document in the capture phase, before React's handlers. The featured
