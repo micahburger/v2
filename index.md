@@ -4,7 +4,7 @@
 >
 > Web page: https://micahburger.com/
 
-Dedicated to transforming platforms and products into intuitive, engaging experiences that put customers at the center.
+I design and build digital products, with a particular interest in making complex things easier to use.
 
 Sr. Staff Product Designer at RentSpree.
 

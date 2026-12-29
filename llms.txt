@@ -1,6 +1,6 @@
 # Micah Lindenberger
 
-> Product designer. Sr. Staff Product Designer at RentSpree. Dedicated to transforming platforms and products into intuitive, engaging experiences that put customers at the center.
+> Product designer. Sr. Staff Product Designer at RentSpree. I design and build digital products, with a particular interest in making complex things easier to use.
 
 Every page below is the Markdown version of a page on https://micahburger.com; drop the .md for the page itself. https://micahburger.com/llms-full.txt has all of them in one file.
 

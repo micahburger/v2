@@ -279,7 +279,7 @@ export const jobs: Job[] = [
  *  2026-12-07, so the reading copy and llms.txt (data/reading.ts) say the
  *  same thing the page does. */
 export const statement =
-  "Dedicated to transforming platforms and products into intuitive, engaging experiences that put customers at the center.";
+  "I design and build digital products, with a particular interest in making complex things easier to use.";
 
 export const contact = {
   email: "micahmicahdesign@gmail.com",
