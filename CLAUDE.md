@@ -21,7 +21,10 @@ live inside it: `lattice2026/` (lattice2026.micahburger.com, deployed by
 the Lattice2.0 repo from that site's own GIT page) and `applicants/`
 (applicants.micahburger.com, the retired redirect), plus Hostinger's
 `.private/`. Hostinger's publisher keeps paths `.gitignore` matches and
-may clear the rest, which is why those three are listed there. Never
+may clear the rest, which is why those three are listed there. So is
+`/project/screening/`, the Screening case study, uploaded over SSH by
+`../screening-case-study/scripts/deploy.sh`: until 2026-12-28 it wasn't
+listed, and every push deleted it. Never
 commit files at those paths, and never empty `public_html` by hand.
 
 The old WordPress site is gone (files and database deleted 2026-11-13).
@@ -65,6 +68,10 @@ Image sources are listed at the top of `app/src/data/site.ts`. Most came
 from `~/Desktop/ds-assets`; Lattice's from `../prtfolio images`.
 
 ## The lab
+
+**Hidden from visitors since 2026-12-28.** Add `?lab` to any address to get
+the pill back. A plain address stays plain: only picks that differ from the
+defaults are written into it.
 
 The "Lab" pill (bottom-left; bottom-right on phones) switches takes. The
 choice lives only in the query string, e.g. `/?palette=paper&clients=quilt`;

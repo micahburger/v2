@@ -13,8 +13,11 @@ import { useCallback, useEffect, useState } from "react";
 // The choice rides in the query string only, so a link to "graphite with the
 // quilt" is shareable and a plain link always gets the defaults. (It
 // used to also remember the last pick in localStorage; that kept serving
-// stale picks after the defaults changed, so it went.) Once a take wins,
-// delete the others and this file.
+// stale picks after the defaults changed, so it went.)
+// Hidden since 2026-12-28 (Micah): the picks are settled for now, so visitors
+// don't see the panel. Adding ?lab to an address brings it back. A plain
+// address also stays plain: only picks that differ from the defaults are
+// written into it.
 
 export const LAB = {
   palette: [
@@ -60,6 +63,9 @@ function isValid<K extends LabKey>(key: K, value: unknown): value is LabState[K]
   return LAB[key].some((option) => option.id === value);
 }
 
+/** Whether to show the panel: only when the address asks for it (?lab). */
+export const labIsOpen = () => new URLSearchParams(window.location.search).has("lab");
+
 export function readLab(): LabState {
   // Each list's first entry, so the order above is the one place a default
   // is set.
@@ -86,8 +92,13 @@ export function useLab() {
     // ?history=, settled on Resume (2026-11-13).
     params.delete("layout");
     params.delete("history");
-    (Object.keys(lab) as LabKey[]).forEach((key) => params.set(key, lab[key]));
-    window.history.replaceState(null, "", `${window.location.pathname}?${params}${window.location.hash}`);
+    (Object.keys(lab) as LabKey[]).forEach((key) => {
+      if (lab[key] === LAB[key][0].id) params.delete(key);
+      else params.set(key, lab[key]);
+    });
+    // "lab=" would come out of URLSearchParams for a bare ?lab; both work.
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
   }, [lab]);
 
   const setLab = useCallback(<K extends LabKey>(key: K, value: LabState[K]) => {

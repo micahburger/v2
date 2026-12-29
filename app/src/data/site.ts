@@ -29,17 +29,15 @@
 //   rockwell-1..4        Rockwell-Gallery, -3, -4, -5 (cropped from 4:3)
 //   aba-1..6             Aba-Gallery, ABA-1, -8, -10, -13, -6
 //   wwe-1..6             WWE-Gallery, WWE-1-1, -12, -10, -13, -9
-//   bodega-, rental-, folio-*
+//   bodega-, folio-*
 //                        screenshots of those live sites (home page first,
 //                        then artist pages / case-study sections / folio
 //                        chapters), until real exports exist
-//   rental-hand          except this one (2026-11-10): the hand holding
-//                        the phone, applicants-site/img/closing.jpg, set on
-//                        a 1316x740 ground of its own edge colour (#161417)
-//                        with the side edges faded in. It replaced a capture
-//                        of the old scramble title, retired from that page.
-//                        A new name, not rental-1, so week-long image caches
-//                        can't keep serving the old picture.
+//   applicant-*          except these three (2026-12-28): Micah's own exports of
+//                        the Applicant experience screens in Mineral, 1920x1080
+//                        and used as they came. They replaced rental-hand and
+//                        rental-2 and -3, which showed the old design. New names,
+//                        so week-long image caches can't keep serving the old ones.
 
 export type Slide = {
   src: string;
@@ -104,16 +102,13 @@ export const featured: Featured[] = [
     name: "Applicant experience",
     rest: " The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.",
     href: "/project/applicant-experience/",
-    // Listed by hand rather than slides("rental", 3): the first slide got a
-    // new file name with its new picture. Images are cached for a week
-    // (max-age=604800), so a browser that had the old rental-1.jpg kept
-    // showing the retired scramble title under the same URL.
+    // Listed by hand so each slide can say what it shows.
     media: {
       kind: "carousel",
       images: [
-        { src: "/img/rental-hand.jpg", alt: "The application overview on a phone, held in a hand" },
-        { src: "/img/rental-2.jpg", alt: "Applicant experience case study, 2 of 3" },
-        { src: "/img/rental-3.jpg", alt: "Applicant experience case study, 3 of 3" },
+        { src: "/img/applicant-overview.jpg", alt: "The application overview for 789 Birch Blvd, Unit 8, with a photo of the home" },
+        { src: "/img/applicant-review.jpg", alt: "The four steps of the application, beside the review of what the applicant entered" },
+        { src: "/img/applicant-payment.jpg", alt: "Confirm and pay, with a note that paying starts the reports and submitting comes later" },
       ],
     },
   },

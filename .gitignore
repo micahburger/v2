@@ -18,3 +18,8 @@ app/vite.config.d.ts
 /lattice2026/
 /applicants/
 /.private/
+
+# The Screening case study (2026-12-28). It's uploaded straight into this
+# folder over SSH by ../screening-case-study/scripts/deploy.sh and isn't in
+# this repo. Until it was listed here, every push deleted it from the server.
+/project/screening/
