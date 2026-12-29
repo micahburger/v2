@@ -19,8 +19,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="css/styles.css?v=20261111e" />
-<link rel="stylesheet" href="css/product.css?v=20261110b" />
+<link rel="stylesheet" href="css/styles.css?v=20261228live" />
+<link rel="stylesheet" href="css/mineral.css?v=20261228live" />
+<link rel="stylesheet" href="css/header.css?v=20261228live" />
+<link rel="stylesheet" href="css/page.css?v=20261228live2" />
   <!-- Visitor counts (Umami Cloud), the same tag as v2's app/index.html;
        change one, change all four. See the note there. A separate copy:
        these plain HTML pages can't share that file. Unlike it, no
@@ -41,6 +43,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Back
     </a>
+    <!-- Part of the Screening case study, which is published on its own (not from
+         this repo). Same tab, as its own bar does. -->
+    <div class="cs-pages"><a href="/project/screening/explorer/design-system">Design system</a></div>
   </nav>
   <!-- Since 2026-11-11 this page lives inside v2 (app/public/project/
        applicant-experience, served as plain files, not through React), so
@@ -67,13 +72,18 @@
   <!-- ═══ 1 · HERO ═══════════════════════════════════════════════════════ -->
   <section id="hero">
     <header class="cs-hero cs-wrap">
-      <h1 class="cs-hero__title">Making rental applications easier to finish</h1>
+      <!-- One heading either side of the phone, which js/header.js draws. -->
+      <div class="hero-line">
+        <h1 class="cs-hero__title"><span>Making rental applications</span> <span>easier to finish</span></h1>
+        <div class="hero-phone"></div>
+      </div>
+      <div class="hero-meta"><p>RentSpree &middot; Applicant experience</p><p>2026</p></div>
     </header>
   </section>
 
   <!-- ═══ 2 · CONTEXT ════════════════════════════════════════════════════
        Opendoor's opening (see .intro in styles.css): headline, the case for
-       the work, the brief as facts on a card, the collage beside them. -->
+       the work, with the brief as a plain list of facts beside them. -->
   <section id="thesis">
     <div class="wrap reveal">
       <div class="intro">
@@ -85,17 +95,6 @@
             <div><dt>Role</dt><dd>I led design for the project and built a working prototype with RentSpree&rsquo;s design system and Claude Code so Product, Design, and Engineering could review the complete flow together.</dd></div>
             <div><dt>Status</dt><dd>The 3.0 redesign launches in 2027. We&rsquo;ll track total completion, completion after payment, and refund requests.</dd></div>
           </dl>
-        </div>
-        <div class="intro-media">
-          <div class="collage-figure">
-            <div class="thesis-collage">
-              <img class="collage-front" src="img/thesis/applications.png"
-                   alt="Applications list showing three rental applications: not started, in progress, and submitted." />
-              <img class="collage-mid" src="img/thesis/howareyou.png" alt="" aria-hidden="true" />
-              <img class="collage-back" src="img/thesis/start.png" alt="" aria-hidden="true" />
-            </div>
-            <button type="button" class="collage-replay">Replay animation</button>
-          </div>
         </div>
       </div>
     </div>
@@ -202,7 +201,7 @@
           <div class="phone-mount" data-screen="payment"></div>
         </div>
         <ul class="arc-notes">
-          <li><h3>Review, then pay</h3><p>Payment comes after the application review.</p></li>
+          <li><h3>Review, then pay</h3><p>Payment comes after the application review. This step appears when the agent has the applicant pay.</p></li>
           <li><h3>Paying isn&rsquo;t submitting</h3><p>The page says paying starts the reports, and that applicants will review them before sending the application to the agent.</p></li>
           <li><h3>A clear total</h3><p>The total shows what the fee includes, including the optional reusable package.</p></li>
         </ul>
@@ -211,9 +210,8 @@
   </section>
 
   <!-- ═══ 7 · EVALUATION ═══════════════════════════════════════════════
-       The hypothesis, then the three closing blocks side by side, then the
-       hand-holding-a-phone photo set large underneath, rising up into the
-       copy (see "Close" in styles.css). The hypothesis lived at the end of
+       The hypothesis as the headline, then a ruled row for each closing block,
+       the way the Screening case study ends (css/page.css). The hypothesis lived at the end of
        the payment arc until 2026-11-11; it moved here so the page ends on
        the bet and how it will be judged, in one piece. -->
   <section id="close">
@@ -221,7 +219,7 @@
       <div class="closing-composite reveal">
         <div class="closing-copy">
           <div class="pull-moment closing-hypothesis">
-            <p class="label pull-moment-eyebrow">Hypothesis</p>
+            <p class="label pull-moment-eyebrow"><span class="chapter-number">7</span>Evaluation &middot; Hypothesis</p>
             <p class="pull-moment-statement">If applicants understand what each step commits them to, fewer will mistake paying for submitting, and more will finish the application.</p>
           </div>
 
@@ -242,8 +240,6 @@
             </div>
           </div>
         </div>
-
-        <div class="closing-image" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -332,10 +328,12 @@
     </div>
   </div>
 
-  <script src="js/screens.js?v=20261111a"></script>
-  <script src="js/phone.js?v=20261111a"></script>
+  <script src="js/dom.js?v=20261228a"></script>
+  <script src="js/screens-mineral.js?v=20261228live"></script>
+  <script src="js/header.js?v=20261228live"></script>
+  <script src="js/phone.js?v=20261228live"></script>
   <script src="js/payment-flow.js?v=20260821d"></script>
-  <script src="js/shell.js?v=20261110d"></script>
+  <script src="js/shell.js?v=20261228live2"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="js/app.js?v=20260821d"></script>

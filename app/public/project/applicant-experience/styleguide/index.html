@@ -6,6 +6,49 @@
 <title>Styleguide — Applicants</title>
 <link rel="stylesheet" href="../css/styles.css" />
 <style>
+  /* The product's look before Mineral (2026-12-28), kept here because only this page
+     still shows it. The case study's screens use css/mineral.css. */
+.product {
+  --rs-ink:    #1A1A18;
+  --rs-bone:   #F5F1EE; /* pixel-sampled off refs/ exports 08-19 — was #F2EEE7, an eyeball guess */
+  --rs-paper:  #FFFFFF;
+  --rs-moss:   #7C9142;
+  --rs-mint:   #C4E9D2;
+  --rs-signal: #3B5BDB;
+  /* Proposed 7th token, not in the original 6 — the applications-list property
+     cards render as a third neutral, visibly darker than --rs-paper and
+     visibly grayer than --rs-bone. Neither existing token matches without
+     looking wrong. Named to match the moss/mint/bone pattern; flagged in the
+     report back rather than silently folded into --rs-paper. */
+  --rs-fog:    #ECE8DF; /* pixel-sampled, confirms the earlier eyeballed guess almost exactly */
+
+  /* New from the 08-19 refs — a pale blue fill for a selected radio row.
+     Pixel-sampled at #D7E5FF; roughly a ~20% tint of --rs-signal over white,
+     but close enough only in spirit — kept as its own literal token rather
+     than a computed tint so it matches the export exactly. */
+  --rs-signal-tint: #D7E5FF;
+
+  --rs-font-heading: 'Newsreader', Georgia, serif;
+  --rs-font-body:    'Manrope', system-ui, sans-serif;
+
+  /* Layout/color for the scope element itself lives here too, not in
+     product.css — a bare `.product { }` selector declared separately in two
+     stylesheets was silently losing its second declaration in this browser's
+     rendering (full rule dropped from the parsed CSSOM, cause unconfirmed).
+     One rule, one place, no collision possible. */
+  width: 390px;
+  height: 844px;
+  position: relative; /* anchors .rs-scroll-top to the screen, not the page */
+  display: flex;
+  flex-direction: column;
+  background: var(--rs-bone);
+  color: var(--rs-ink);
+  font-family: var(--rs-font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
   /* Styleguide-only presentation chrome — not part of the token system. */
   .sg-section { border-top: 1px solid var(--page-rule); }
   .sg-section:first-of-type { border-top: none; }

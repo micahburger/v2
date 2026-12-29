@@ -9,11 +9,11 @@
      <div class="still-mount" data-screen="applications-list"
           data-caption="Three properties. Three states. Three transactions."></div>
 
-   `data-screen` names a function on window.RSScreens (js/screens.js). Screens
-   mount on page load — it's local DOM, so there's no loading state to build.
+   `data-screen` names a function on window.MineralScreens
+   (js/screens-mineral.js). Screens mount on page load — it's local DOM, so there's no loading state to build.
    ============================================================================ */
 
-/* Maps a screen name + human state label to the argument RSScreens[screen]
+/* Maps a screen name + human state label to the argument the screen
    expects. Only overview takes a state argument today. */
 const PHONE_STATE_VALUES = {
   overview: { 'Not started': 'fresh', 'Resumed': 'resumed' },
@@ -21,8 +21,8 @@ const PHONE_STATE_VALUES = {
 
 function phoneScreenFn(name) {
   const key = name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()); // "applications-list" -> "applicationsList"
-  const fn = window.RSScreens && window.RSScreens[key];
-  if (!fn) throw new Error(`No RSScreens.${key} for data-screen="${name}"`);
+  const fn = window.MineralScreens[key];
+  if (!fn) throw new Error(`No screen "${key}" for data-screen="${name}"`);
   return fn;
 }
 
@@ -33,7 +33,6 @@ function buildPhone(mountEl) {
   const statesAttr = mountEl.getAttribute('data-states');
   const stateLabels = statesAttr ? JSON.parse(statesAttr) : null;
   const stateMap = PHONE_STATE_VALUES[screenName.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] || null;
-  const screenFn = phoneScreenFn(screenName);
 
   let currentValue = stateLabels && stateMap ? stateMap[stateLabels[0]] : undefined;
 
@@ -60,7 +59,7 @@ function buildPhone(mountEl) {
   const navStack = [];
 
   function mountScreen(value, nameOverride) {
-    const fn = nameOverride ? phoneScreenFn(nameOverride) : screenFn;
+    const fn = phoneScreenFn(nameOverride || screenName);
     const node = value !== undefined ? fn(value) : fn();
     const live = frame.classList.contains('is-live');
     node.style.pointerEvents = live ? 'auto' : 'none';
@@ -73,6 +72,15 @@ function buildPhone(mountEl) {
     return node;
   }
 
+  /* Puts the keyboard inside the screen: Tab goes to its first control, and the
+     arrows and Space scroll it. No ring, the frame's own outline shows it's live. */
+  function focusScreen() {
+    const node = screenSlot.querySelector('.mn-scroll') || screenSlot.firstElementChild;
+    node.tabIndex = -1;
+    node.style.outline = 'none';
+    node.focus({ preventScroll: true });
+  }
+
   function fadeIn(node) {
     node.style.opacity = '0';
     requestAnimationFrame(() => { node.style.opacity = '1'; });
@@ -83,7 +91,7 @@ function buildPhone(mountEl) {
 
   // Screens dispatch `rs-navigate` (bubbling) with `{ to: 'yourDetails' }` to
   // push a new screen, or `{ to: 'back' }` to pop — see overview()'s primary
-  // button and stepHeader()'s back button in screens.js. Scoped to this
+  // button and stepHeader()'s back button in screens-mineral.js. Scoped to this
   // mount's own stack, so it's a no-op for any phone that never navigates.
   screenWrap.addEventListener('rs-navigate', e => {
     const to = e.detail && e.detail.to;
@@ -96,7 +104,11 @@ function buildPhone(mountEl) {
       navStack.push(currentScreenName);
       currentScreenName = to;
     }
+    // The control that was pressed goes with its screen, which would drop a
+    // keyboard back at the top of the page.
+    const hadFocus = screenSlot.contains(document.activeElement);
     fadeIn(mountScreen(value, currentScreenName));
+    if (hadFocus) focusScreen();
   });
 
   const overlay = document.createElement('button');
@@ -106,14 +118,14 @@ function buildPhone(mountEl) {
 
   function setLive(live) {
     frame.classList.toggle('is-live', live);
-    const productEl = screenWrap.querySelector('.product');
+    const productEl = screenSlot.firstElementChild;
     if (productEl) {
       productEl.style.pointerEvents = live ? 'auto' : 'none';
       productEl.toggleAttribute('inert', !live);
     }
   }
 
-  function activate() { setLive(true); }
+  function activate() { setLive(true); focusScreen(); }
   function deactivate() { setLive(false); }
 
   overlay.addEventListener('click', activate);
@@ -165,7 +177,7 @@ function buildPhone(mountEl) {
         seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const wasLive = frame.classList.contains('is-live');
-        const productEl = screenWrap.querySelector('.product');
+        const productEl = screenSlot.firstElementChild;
         if (productEl) productEl.style.opacity = '0';
         setTimeout(() => {
           currentValue = stateMap[label];
@@ -173,7 +185,7 @@ function buildPhone(mountEl) {
           currentScreenName = screenName;
           mountScreen(currentValue);
           setLive(wasLive);
-          const fresh = screenWrap.querySelector('.product');
+          const fresh = screenSlot.firstElementChild;
           if (fresh) {
             fresh.style.opacity = '0';
             requestAnimationFrame(() => { fresh.style.opacity = '1'; });
@@ -189,13 +201,14 @@ function buildPhone(mountEl) {
   resetBtn.type = 'button';
   resetBtn.className = 'phone-reset';
   resetBtn.textContent = 'Reset';
-  resetBtn.addEventListener('click', () => {
+  function reset() {
     const wasLive = frame.classList.contains('is-live');
     navStack.length = 0;
     currentScreenName = screenName;
     mountScreen(currentValue);
     setLive(wasLive);
-  });
+  }
+  resetBtn.addEventListener('click', reset);
   controls.appendChild(resetBtn);
 
   figure.appendChild(controls);

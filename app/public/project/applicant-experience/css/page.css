@@ -1,0 +1,109 @@
+/* ============================================================================
+   This page in the style of the Screening case study (screening-case-study/src/
+   styles/editorial.css, theme.css, white.css): the typefaces and the closing
+   section. Values are Screening's; change one there first, then here. Loaded after
+   styles.css, whose tokens and rules it overrides.
+   ============================================================================ */
+
+:root {
+  /* Newsreader for the storytelling headlines, Hanken Grotesk for everything else. */
+  --font-heading: 'Newsreader', Georgia, serif;
+  --font-body: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-label: var(--font-body);
+  --tracking-body: 0;
+  --opening: clamp(34px, 23.5px + 2.55vw, 64px);
+  --title: clamp(34px, 3.66vw, 56px);
+  --statement: clamp(24px, 2.4vw, 36px);
+  --heading: clamp(22px, 1.7vw, 26px);
+  --lede: 20px;
+
+  /* Screening's Newsreader has no optical sizes: one cut at every size. This page's
+     has them, and would switch to a thinner, tighter one for headlines. */
+  font-optical-sizing: none;
+  -webkit-font-smoothing: antialiased;
+  /* Tightened tracking switches ligatures off, which left a gap after the f in "finish". */
+  font-feature-settings: 'liga' 1;
+
+  /* Newsreader is smaller than Poppins at one size, so the headlines step up. */
+  .cs-hero__title { font-size: clamp(40px, 5.8vw, 82px); letter-spacing: -0.03em; line-height: 1.04; color: var(--page-fg); }
+  .intro-title { font-size: var(--opening); letter-spacing: -0.02em; line-height: 1.12; }
+  :is(.section-headline, .arc-title, .v1-sheet-title) { font-size: clamp(34px, 3.2vw, 48px); letter-spacing: -0.02em; line-height: 1.12; }
+
+  /* Small headings are the sans, never serif. */
+  :is(.diagnosis-item, .arc-notes) h3 { font-family: var(--font-body); }
+
+  /* The Back button is micahburger.com's, in Poppins on every case study. */
+  .cs-home { font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif; }
+}
+:root:root .cs-hero__title { font-size: clamp(40px, 4.2vw, 66px); }
+@media (min-width: 1000px) {
+  /* Drops the first label level with the headline's capitals, at the larger size. */
+  :root:root .intro-text > .intro-facts { padding-top: calc(var(--opening) * 0.21 - 6px); }
+}
+
+/* ── The link at the top right: Screening's .pages pill, in the Back button's frosted
+   glass (styles.css, .cs-home) and its 32px height: a 3px gap all round, then the link.
+   It goes while you read down and comes back when you scroll up (js/shell.js). ── */
+.cs-bar { display: flex; justify-content: space-between; }
+.cs-pages {
+  padding: 3px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.03)),
+    color-mix(in srgb, color-mix(in srgb, #e4ded6 10%, #161417) 40%, transparent);
+  -webkit-backdrop-filter: blur(5px) saturate(170%) brightness(0.6);
+  backdrop-filter: blur(5px) saturate(170%) brightness(0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 10px 28px -10px rgba(0, 0, 0, 0.55);
+  transition: opacity 250ms ease, translate 250ms var(--ease-enter);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cs-pages { background: var(--page-chip); }
+}
+.cs-pages a {
+  position: relative; display: block; padding: 5px 12px; border-radius: 999px;
+  color: var(--page-fg); font: 500 14px/16px 'Poppins', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.2px;
+  text-decoration: none; white-space: nowrap; transition: background-color 150ms ease;
+}
+/* 44 tall for a finger. */
+.cs-pages a::after { content: ""; position: absolute; inset: -9px 0; }
+.cs-pages a:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+@media (hover: hover) { .cs-pages a:hover { background: color-mix(in srgb, var(--page-fg) 10%, transparent); } }
+/* Reaching it with a keyboard brings it back. */
+.cs-pages[data-away]:not(:focus-within), .cs-pages[data-away]:not(:focus-within) a { pointer-events: none; }
+.cs-pages[data-away]:not(:focus-within) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .cs-pages[data-away]:not(:focus-within) { translate: 0 -12px; } }
+
+/* ── The closing: Screening's last chapter. A hairline and a small number and name, the
+   hypothesis as the headline, then a ruled row for each block. ── */
+:root {
+  .closing-composite { display: block; padding-top: var(--space-section); border-top: 1px solid var(--page-rule); }
+  .closing-copy { display: block; }
+
+  .closing-hypothesis { max-width: none; }
+  .pull-moment-eyebrow { margin: 0 0 32px; font-size: 14px; line-height: 1.5; color: var(--page-muted); }
+  .chapter-number { display: inline-block; min-width: 2ch; margin-right: 8px; color: var(--page-fg); }
+  .pull-moment-statement { max-width: 21em; margin-left: -0.03em; font-size: var(--title); line-height: 1.12; letter-spacing: -0.02em; text-wrap: pretty; }
+
+  .closing-blocks { display: block; margin-top: clamp(48px, 4.7vw, 76px); }
+  .closing-block { display: grid; row-gap: 20px; padding: clamp(28px, 2.6vw, 40px) 0 clamp(40px, 4vw, 60px); border-top: 1px solid var(--page-rule); }
+  .closing-title { margin: 0; font-family: var(--font-body); font-size: var(--statement); line-height: 1.25; letter-spacing: -0.03em; }
+  .closing-block .section-body { max-width: 34em; font-size: var(--lede); line-height: 1.55; }
+
+  /* The way out, on the page's own column and clear of the section pill. */
+  .site-footer { justify-content: flex-end; padding: 0 max(var(--gutter), (100vw - var(--content-max)) / 2 + var(--gutter)) 104px; border: 0; }
+  .site-footer a { font-size: var(--heading); letter-spacing: -0.02em; color: var(--page-fg); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+}
+@media (min-width: 1000px) {
+  :root {
+    .closing-block { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: first baseline; }
+    .closing-title { grid-column: 1 / span 6; }
+    .closing-block .section-body { grid-column: 8 / -1; }
+  }
+}
+@media (max-width: 999px) {
+  :root .site-footer { justify-content: flex-start; }
+}

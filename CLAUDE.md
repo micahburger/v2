@@ -262,12 +262,17 @@ working when v2 replaced it.
   Its subpages `screens/` and `styleguide/` came too. The old subdomain
   301s here (applicants-site's .htaccess); that repo is retired, so make
   changes here. It has its own CSS and doesn't share global.css.
+  Restyled 2026-12-28 as a sibling of the Screening case study
+  (`../screening-case-study`): `css/header.css` is the title either side of a
+  phone, `css/page.css` the typefaces (Newsreader, Hanken Grotesk) and the
+  closing section, `css/mineral.css` + `js/screens-mineral.js` the product
+  screens. The phone height in header.css is shared with Screening's hero.
 - **One case study system** (Micah, 2026-11-10): type, spacing and corners
   are `--cs-*` / `--radius-media|card|phone` tokens in `:root` (phone values
   in the 900px block), used by every case study rule and the homepage media.
   The applicant experience page's own `css/styles.css` declares the same
   names and values and maps Night's colours into its `--page-*` tokens;
-  it's Poppins 400/500 throughout (its RentSpree `.product` screens keep
+  its faces are Screening's since 2026-12-28 (its RentSpree `.product` screens keep
   Newsreader and Manrope). Change a value in one, change it in the other.
 - The Back pill (it read "Back to home" until 2026-11-11) is **locked on scroll** on every case study (Micah,
   2026-11-10): `.cs-bar` is a sticky bar outside the header (sticky only

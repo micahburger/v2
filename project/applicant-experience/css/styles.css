@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Manrope:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
 
 /* ============================================================================
    APPLICANTS — design tokens
@@ -6,9 +6,9 @@
    TWO REGISTERS. They must not bleed into each other:
      --page-*  the portfolio voice. Everything that's Micah talking: hero,
                headings, body, nav, captions, notes, device bezels, footer.
-     --rs-*    RentSpree, the product being shown. Scoped under `.product`,
+     --mn-*    RentSpree, the product being shown. Scoped under `.mn` in mineral.css,
                applied only to the device-viewport contents. Never reference
-               --rs-* outside `.product`, never reference --page-* inside it.
+               --mn-* outside `.mn`, never reference --page-* inside it.
    No lint config enforces this yet — this comment is the enforcement.
 
    THE PORTFOLIO REGISTER IS v2's (Micah, 2026-11-10: "we want to make sure
@@ -18,11 +18,12 @@
    case study is now one system, and the source of truth is v2's Night
    case study (v2-site/app/src/styles/global.css):
      - colours: v2's Night palette, copied into the --page-* names below;
-     - type: Poppins 400/500 only, at the shared --cs-* sizes;
+     - type: the shared --cs-* sizes. The faces were Poppins only until 2026-12-28;
+       css/page.css now sets Screening's, Newsreader and Hanken Grotesk;
      - layout and corners: the same --gutter, column and --radius-* values.
    The --cs-* and --radius-media/card/phone names are declared in v2's :root
    with the same values; change one, change both. Only the RentSpree
-   register (.product, its own fonts) is this page's alone.
+   register (.mn, its own font) is this page's alone.
    ============================================================================ */
 
 :root {
@@ -106,22 +107,6 @@
   --shadow-md: 0 20px 60px rgba(0, 0, 0, 0.32);
   --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.4);
 
-  /* ── Layered "soft" shadow for the transparent phone cutouts in the
-     thesis collage — a `filter: drop-shadow()` chain (space-separated,
-     not comma-separated like box-shadow) so it reads the PNGs' alpha
-     silhouette rather than their rectangular box. Five progressively
-     bigger/fainter passes stacked from one light source instead of one
-     hard-edged shadow, same umbra+penumbra idea as Josh Comeau's shadow
-     palette technique (joshwcomeau.com/css/designing-shadows) and the
-     Figma "Beautiful Shadows" plugin it inspired — light from the
-     upper-left, so each layer steps down and to the right. */
-  --shadow-collage-stack:
-    drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.10))
-    drop-shadow(5px 8px 9px rgba(0, 0, 0, 0.09))
-    drop-shadow(10px 15px 16px rgba(0, 0, 0, 0.08))
-    drop-shadow(18px 26px 26px rgba(0, 0, 0, 0.07))
-    drop-shadow(30px 42px 40px rgba(0, 0, 0, 0.06));
-
   /* ── Layout — v2's column: 1220px of content between 30px gutters, so
      text starts on the same line as the header above it. Media-heavy
      sections still widen past it (thesis, arc two, close). Sections are
@@ -142,49 +127,6 @@
     --radius-media: 20px;
     --radius-phone: 28px;
   }
-}
-
-/* ── RentSpree register — the product being demoed. Scoped to `.product`
-   on the device-viewport element. Nowhere else. ─────────────────────────── */
-.product {
-  --rs-ink:    #1A1A18;
-  --rs-bone:   #F5F1EE; /* pixel-sampled off refs/ exports 08-19 — was #F2EEE7, an eyeball guess */
-  --rs-paper:  #FFFFFF;
-  --rs-moss:   #7C9142;
-  --rs-mint:   #C4E9D2;
-  --rs-signal: #3B5BDB;
-  /* Proposed 7th token, not in the original 6 — the applications-list property
-     cards render as a third neutral, visibly darker than --rs-paper and
-     visibly grayer than --rs-bone. Neither existing token matches without
-     looking wrong. Named to match the moss/mint/bone pattern; flagged in the
-     report back rather than silently folded into --rs-paper. */
-  --rs-fog:    #ECE8DF; /* pixel-sampled, confirms the earlier eyeballed guess almost exactly */
-
-  /* New from the 08-19 refs — a pale blue fill for a selected radio row.
-     Pixel-sampled at #D7E5FF; roughly a ~20% tint of --rs-signal over white,
-     but close enough only in spirit — kept as its own literal token rather
-     than a computed tint so it matches the export exactly. */
-  --rs-signal-tint: #D7E5FF;
-
-  --rs-font-heading: 'Newsreader', Georgia, serif;
-  --rs-font-body:    'Manrope', system-ui, sans-serif;
-
-  /* Layout/color for the scope element itself lives here too, not in
-     product.css — a bare `.product { }` selector declared separately in two
-     stylesheets was silently losing its second declaration in this browser's
-     rendering (full rule dropped from the parsed CSSOM, cause unconfirmed).
-     One rule, one place, no collision possible. */
-  width: 390px;
-  height: 844px;
-  position: relative; /* anchors .rs-scroll-top to the screen, not the page */
-  display: flex;
-  flex-direction: column;
-  background: var(--rs-bone);
-  color: var(--rs-ink);
-  font-family: var(--rs-font-body);
-  font-size: 15px;
-  line-height: 1.4;
-  overflow: hidden;
 }
 
 /* ── Reset ────────────────────────────────────────────────────────────── */
@@ -435,8 +377,7 @@ html {
 }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .closing-hypothesis, .closing-block, .closing-image, .collage-front, .collage-mid, .collage-back { opacity: 1; transform: none; transition: none; }
-  .collage-replay { display: none; }
+  .reveal, .closing-hypothesis, .closing-block { opacity: 1; transform: none; transition: none; }
 }
 
 /* ── Pill nav — collapsed pill + plain jump list, lattice's curves ───────── */
@@ -526,9 +467,8 @@ html {
 /* ── Context — the opening (Micah, 2026-11-10: "Brief", picked from a lab
    of three). Opendoor's intro on v2 (.cs-intro in v2's global.css): the
    headline and the case for the work in six columns with the brief under
-   them as labelled facts on a card a 6% lift lighter than the page, and the
-   collage in the other six, centred on each other. It replaced a headline
-   over two paragraphs beside the collage, which read as cluttered. ──── */
+   them as labelled facts. The collage beside it went on 2026-12-28, when the
+   phone moved into the title; css/header.css lays the text and facts out. ── */
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -566,7 +506,6 @@ html {
 }
 .intro-facts dt { font-weight: 500; color: var(--page-fg); }
 .intro-facts dd { margin: 0; color: var(--page-soft); }
-.intro-media { display: flex; justify-content: center; min-width: 0; }
 @media (min-width: 1000px) {
   .intro {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -574,97 +513,7 @@ html {
     align-items: center;
   }
   .intro-text { grid-column: 1 / span 6; padding-right: 40px; }
-  .intro-media { grid-column: 7 / span 6; }
 }
-
-/* ── Thesis collage — flat PNG composite, not a live still-mount, all three
-   full screens at the same width with no clipping, fanned out left-to-right
-   in a single overlapping deck (not a vertical stack) — applications.png on
-   top, howareyou.png and start.png stepping right and behind it at the same
-   scale. Taken clean out of flow (position:absolute on all three, sized by
-   the container) so the deck can bleed past its own row into the
-   hero/diagnosis whitespace above and below; z-index keeps that overflow
-   paint on top of the neighboring sections it bleeds into. PNGs are
-   pre-masked to the phone's rounded silhouette on a transparent ground, so
-   drop-shadow (not box-shadow) reads as "lifted" and each phone casts onto
-   the one behind it. ── */
-.collage-figure { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
-.thesis-collage {
-  --phone-w: 250px;
-  --phone-ratio: 916 / 421; /* source PNGs are 421x916 */
-  --stack-step: 145px; /* horizontal offset between each fanned phone */
-  --collage-w: calc(var(--phone-w) + var(--stack-step) * 2);
-  --collage-fit: min(1, calc((100vw - 2 * var(--gutter)) / var(--collage-w)));
-  position: relative;
-  z-index: 5;
-  width: var(--collage-w);
-  height: calc(var(--phone-w) * var(--phone-ratio));
-  zoom: var(--collage-fit);
-}
-.thesis-collage img {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--phone-w);
-  aspect-ratio: 421 / 916;
-  filter: var(--shadow-collage-stack);
-}
-.thesis-collage .collage-front { z-index: 3; }
-.thesis-collage .collage-mid   { left: var(--stack-step); z-index: 2; }
-.thesis-collage .collage-back  { left: calc(var(--stack-step) * 2); z-index: 1; }
-
-/* Build-in — the three screens arrive one at a time (applications list,
-   then the tenant/cosigner role screen, then the overview), each fading in
-   and sliding a short, subtle distance left into its place in the fan —
-   not sliding in from off screen, just a small nudge from --start-offset
-   right of its own resting spot. No scale: opacity + a pure leftward
-   translateX only. Delays are spaced a full --duration apart (not
-   overlapping, like the short stagger elsewhere on the page) so each
-   screen finishes arriving before the next starts. Keyed off
-   .thesis-collage's own is-visible rather than the section wrap's — it
-   needs to be independently replayable via the button below without also
-   re-triggering the headline/body text's fade+rise, which share the wrap's
-   .reveal.is-visible. See wireCollageReplay() in shell.js for both the
-   scroll-triggered first play and the replay click handler (which must
-   wait out --duration on the way out too — see the comment there). */
-.thesis-collage {
-  /* 2x --reveal-slow (700ms -> 1400ms), scoped here rather than doubling
-     the shared token itself — --reveal-slow drives other reveals on the
-     page that weren't asked to slow down. */
-  --duration: 1.4s;
-  --start-offset: 80px;
-}
-.collage-front, .collage-mid, .collage-back {
-  opacity: 0;
-  transform: translateX(var(--start-offset));
-  transition: opacity var(--duration) var(--ease-enter), transform var(--duration) var(--ease-enter);
-}
-.thesis-collage.is-visible .collage-front { opacity: 1; transform: translateX(0); }
-.thesis-collage.is-visible .collage-mid   { opacity: 1; transform: translateX(0); transition-delay: var(--duration); }
-.thesis-collage.is-visible .collage-back  { opacity: 1; transform: translateX(0); transition-delay: calc(var(--duration) * 2); }
-
-/* Replay link — plain text control, not an accent-colored one: --page-accent
-   is reserved for large-scale marks (see the "Accent discipline" note near
-   .pull-line above), so hover/focus just brightens muted -> soft instead. */
-.collage-replay {
-  font-family: var(--font-label);
-  font-size: var(--cs-small);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--page-muted);
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: transparent;
-  transition: color .15s ease, text-decoration-color .15s ease;
-}
-.collage-replay:hover, .collage-replay:focus-visible { color: var(--page-soft); text-decoration-color: currentColor; }
-.collage-replay:focus-visible { outline: 2px solid var(--page-accent); outline-offset: 4px; }
-.collage-replay:disabled { cursor: default; opacity: .5; text-decoration-color: transparent; }
 
 /* ── Arcs — progress, review, payment (Micah, 2026-11-10: "Side", picked
    from a lab of four). Every arc is the same three parts: a head (title and
@@ -793,29 +642,13 @@ html {
 }
 .pull-moment-highlight { color: var(--page-accent); }
 
-/* ── Close — the hypothesis, the three closing blocks, and the hand photo
-   (Micah, 2026-11-11: "Overlap", picked from a lab of four, then turned
-   upside down). The copy comes first, the blocks side by side, and the
-   photo sits under it, big, its dark top rising up behind the copy so the
-   words and the picture read as one piece.
-
-   Big on purpose ("make it impactful"): about twice the size it was beside
-   the old text column, but no bigger than keeps the whole phone on one
-   desktop screen. The phone fills roughly 9% to 71% of the photo's height,
-   so at 1120px wide (1430 tall) it's about 880px of phone. The photo is
-   wider than the column it overlaps and nudged left, because the phone
-   sits right of centre in the frame; the nudge puts it under the middle of
-   the page.
-
-   It replaced a column of three 38px blocks with the photo overlapping
-   them on the right, and the hypothesis lived at the end of the payment
-   arc; together they read as two separate endings. ───────────────────── */
+/* ── Close — the hypothesis and the three closing blocks. Laid out as Screening's last
+   chapter in page.css; what's here is the base and the build-in. ── */
 .closing-composite {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-/* Above the photo, so the overlap paints the copy over it. */
 .closing-copy {
   position: relative;
   z-index: 1;
@@ -843,50 +676,11 @@ html {
   text-wrap: balance;
 }
 
-/* The photo's ground is near enough the page's to fade into it, so every
-   edge fades rather than showing a box: the top under the copy, the
-   bottom where the arm trails off, and the sides. Two gradients
-   intersected rather than one oval, so the top and bottom can fade over
-   different distances. */
-.closing-image {
-  position: relative;
-  z-index: 0;
-  /* On a phone, edge to edge: the column plus both gutters, so the photo
-     runs past the text margins (the side fades keep it from reading as a
-     box). Capped for tablets, where the desktop size takes over at 1000. */
-  width: min(calc(100% + 2 * var(--gutter)), 560px);
-  margin-top: -40px;
-  aspect-ratio: 1110 / 1417;
-  background-image: url('../img/closing.jpg');
-  background-size: cover;
-  background-position: center;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 26%, #000 68%, transparent 94%),
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 26%, #000 68%, transparent 94%),
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-          mask-composite: intersect;
-}
-
 @media (min-width: 1000px) {
   .closing-copy { gap: 72px; }
   .closing-blocks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--gutter);
-  }
-  /* The photo runs up under the blocks by its empty dark top (the phone
-     starts about 9% down, ~130px at this width) plus a little more, where
-     the top fade has the phone's edge at a third of its strength. Any
-     deeper and the phone's bright screen lands under the middle and right
-     blocks and the text stops reading (tried -300px). translate rather
-     than a margin for the nudge, so the column's centring isn't thrown
-     off. */
-  .closing-image {
-    width: min(1120px, 92vw);
-    margin-top: -170px;
-    translate: -9% 0;
   }
 }
 
@@ -894,8 +688,7 @@ html {
    motion, so these opacity-0 starting states would otherwise stick, and
    coming later in the file they'd beat the reduced-motion reset above. */
 @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  /* Build-in: the hypothesis, then the three blocks one after another,
-     then the photo rising into place under them. The section's usual
+  /* Build-in: the hypothesis, then the three blocks one after another. The section's usual
      whole-wrap fade (.reveal) is neutralised; .closing-composite keeps the
      reveal wiring only as the trigger. */
   #close .wrap.reveal,
@@ -903,23 +696,16 @@ html {
     opacity: 1; transform: none; transition: none;
   }
   .closing-hypothesis,
-  .closing-block,
-  .closing-image {
+  .closing-block {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity var(--reveal-slow) var(--ease-enter), transform var(--reveal-slow) var(--ease-enter);
   }
-  .closing-image {
-    transform: translateY(80px);
-    transition-duration: 1.2s;
-  }
   .closing-composite.is-visible .closing-hypothesis,
-  .closing-composite.is-visible .closing-block,
-  .closing-composite.is-visible .closing-image { opacity: 1; transform: none; }
+  .closing-composite.is-visible .closing-block { opacity: 1; transform: none; }
   .closing-composite.is-visible .closing-block:nth-child(1) { transition-delay: .25s; }
   .closing-composite.is-visible .closing-block:nth-child(2) { transition-delay: .4s; }
   .closing-composite.is-visible .closing-block:nth-child(3) { transition-delay: .55s; }
-  .closing-composite.is-visible .closing-image { transition-delay: .35s; }
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
@@ -934,7 +720,7 @@ html {
 
 /* ============================================================================
    PHONE / STILL — device components for js/phone.js. Bezel is portfolio
-   chrome (--page-*); the mounted screen inside is .product-scoped (--rs-*).
+   chrome (--page-*); the mounted screen inside is .mn-scoped (--mn-*).
    ============================================================================ */
 
 .phone-row { display: flex; flex-direction: column; gap: 40px; align-items: center; }
@@ -942,7 +728,7 @@ html {
 
 /* min-width: 0 overrides the grid/flex default of min-width: auto — without
    it, a grid track won't shrink below the phone-frame's
-   min-content size (the .product's hard-coded 390px), so at narrow
+   min-content size (the screen's fixed 390px), so at narrow
    viewports the frame blows out past its column and the whole page gains
    ~50px of horizontal scroll. Found by measuring document.scrollWidth vs
    window.innerWidth at 390px — they didn't match. */
@@ -977,8 +763,7 @@ html {
   line-height: 0;
   max-width: 100%;
 }
-.phone-screen-wrap .product, .still-screen-wrap .product { transition: opacity var(--duration-fast) ease; }
-.still-screen-wrap .product { pointer-events: none; }
+.phone-screen-wrap .mn { transition: opacity var(--duration-fast) ease; }
 
 .phone-activate-overlay {
   position: absolute; inset: 0; z-index: 4; border-radius: inherit;
@@ -1114,21 +899,4 @@ html {
   to {
     opacity: 0;
   }
-}
-
-/* No sideways scroll (QA, 2026-11-11). The thesis collage's back phones
-   start 80px right of their place and slide in only when scrolled to, and
-   between 1000 and 1100px wide the collage box and the closing photo (its
-   -9% nudge) run a little past the window; each let the page scroll
-   sideways (391px wide on a 375px phone, 1110 at 1024). Clipped on the x
-   axis only, so the collage and photo still bleed vertically into the
-   sections around them as designed, and `clip` rather than `hidden` keeps
-   the page scrolling normally with the sticky Back bar working. Set on
-   the two sections that bleed, not on body: on body it only becomes the
-   window's overflow-x: hidden, which leaves the page programmatically
-   scrollable sideways and has been unreliable on iOS Safari; clipping
-   the sections keeps the overflow from ever widening the document. */
-#thesis,
-#close {
-  overflow-x: clip;
 }

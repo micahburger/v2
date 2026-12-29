@@ -1,0 +1,271 @@
+/* ============================================================================
+   MINERAL — RentSpree's newer product look, for the screens drawn by
+   js/screens-mineral.js. Values and measurements are copied from the Screening
+   prototype (screening-prototype/src/design/theme.css, tokens.css and the phone
+   rules in product.css and renter.css). That project is the source: change a
+   value there first, then here.
+
+   A third register beside --page-* and --rs-* (see styles.css): everything is
+   scoped under .mn and uses --mn-* only. Hanken Grotesk 400 and 500 for all of
+   it, titles included. Copper (--mn-attention) marks what needs attention.
+   ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap');
+
+.mn {
+  --mn-canvas: #ffffff;
+  --mn-container: #f3f5f4;
+  --mn-panel: #e5eae9;
+  --mn-hover: #dce3e1;
+  --mn-text: #111211;
+  --mn-text-soft: #505250;
+  --mn-icon: #767a78;
+  --mn-divider: #d6d9d8;
+  --mn-divider-strong: #bcc2c0;
+  --mn-action: #1c211f;
+  --mn-action-hover: #343b38;
+  --mn-on-action: #ffffff;
+  --mn-attention: #cc621c;
+  --mn-lift-up: 0 -1px 2px rgb(20 35 30 / 0.03), 0 -8px 24px rgb(20 35 30 / 0.06);
+
+  --mn-radius-field: 8px;
+  --mn-radius-action: 10px;
+  --mn-radius-surface: 16px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--mn-canvas);
+  color: var(--mn-text);
+  font: 400 15px/22px 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+/* No weight, so any class below wins whatever the order. */
+:where(.mn, .mn *) { box-sizing: border-box; }
+:where(.mn :is(p, ul, ol, dl, dd, fieldset, legend)) { margin: 0; padding: 0; font: inherit; list-style: none; border: 0; min-width: 0; }
+:where(.mn button) { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
+:where(.mn input) { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.mn :focus-visible { outline: 2px solid var(--mn-action); outline-offset: 2px; }
+.phone-screen-wrap > div > .mn { transition: opacity var(--duration-fast) ease; }
+.mn svg { display: block; flex: none; }
+
+/* Text sizes, named as in the source. */
+.mn-40 { font: 400 40px/46px 'Hanken Grotesk', sans-serif; letter-spacing: -0.025em; }
+.mn-32 { font: 400 32px/38px 'Hanken Grotesk', sans-serif; letter-spacing: -0.0156em; }
+.mn-22 { font: 400 22px/28px 'Hanken Grotesk', sans-serif; letter-spacing: -0.012em; }
+.mn-label { font-weight: 500; }
+.mn-section { font-weight: 500; font-size: 17px; line-height: 24px; letter-spacing: -0.005em; }
+.mn-17 { font-size: 17px; line-height: 26px; }
+.mn-soft { color: var(--mn-text-soft); }
+
+/* ── Actions ── */
+.mn .mn-button {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 20px; border-radius: var(--mn-radius-action);
+  background: var(--mn-panel); font-weight: 500; white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+.mn .mn-button.is-primary { flex: 1; background: var(--mn-action); color: var(--mn-on-action); }
+.mn .mn-button.is-small { height: 40px; padding: 0 16px; }
+.mn .mn-text-button { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mn-actions {
+  position: relative; z-index: 1; flex: none; display: flex; margin-top: auto;
+  padding: 12px 16px 32px; background: var(--mn-canvas); box-shadow: var(--mn-lift-up);
+}
+
+.mn .mn-button.is-icon { width: 40px; height: 40px; padding: 0; }
+.mn .mn-button.is-row { width: 100%; justify-content: space-between; background: var(--mn-container); }
+.mn .mn-button:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) {
+  .mn .mn-button:not(:disabled):hover { background: var(--mn-hover); }
+  .mn .mn-button.is-primary:hover { background: var(--mn-action-hover); }
+}
+/* A 44px target around a 22px line of text. */
+.mn .mn-text-button { position: relative; }
+.mn .mn-text-button::after { content: ""; position: absolute; inset: -11px -10px; }
+
+/* ── Status: an icon and words. The shape says which stage. ── */
+.mn-status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.mn-mark { color: var(--mn-icon); }
+.mn-mark .is-attention { fill: var(--mn-attention); }
+.mn-mark .is-track { stroke: var(--mn-divider-strong); }
+.mn-mark .is-progress { stroke: var(--mn-text-soft); }
+
+/* ── Cards ── */
+.mn-card { padding: 4px 20px 8px; border-radius: var(--mn-radius-surface); background: var(--mn-container); }
+.mn-group-name { padding: 16px 0 10px; }
+
+/* ── Applications ── */
+.mn-top-bar { display: flex; align-items: center; justify-content: space-between; flex: none; height: 56px; padding: 0 22px 0 16px; margin-top: 8px; }
+.mn-top-bar img { width: 108px; height: 23px; }
+.mn-list { display: grid; gap: 16px; padding: 4px 16px 24px; }
+.mn-list-head { display: flex; align-items: center; justify-content: space-between; min-height: 46px; }
+.mn-row { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 8px; padding: 14px 0; border-top: 1px solid var(--mn-divider); }
+.mn-row > div { display: grid; gap: 2px; }
+.mn-row-line { display: flex; gap: 12px; }
+.mn-row > svg { color: var(--mn-text-soft); }
+.mn-tabs {
+  position: relative; z-index: 1; flex: none; margin-top: auto;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 6px 6px 22px; background: var(--mn-canvas); box-shadow: var(--mn-lift-up);
+}
+.mn-tabs li { display: grid; justify-items: center; gap: 3px; padding: 6px 0; font-size: 12px; line-height: 16px; color: var(--mn-text-soft); }
+.mn-tabs li svg { color: var(--mn-icon); }
+.mn-tabs li.is-here { color: var(--mn-text); font-weight: 500; }
+.mn-tabs li.is-here svg { color: inherit; }
+
+/* ── Property: the home, who gets the application, the four steps ──
+   The photo keeps its own shape, so the whole house shows. */
+.mn-top-bar.is-titled { padding: 0 22px; }
+.mn .mn-back { height: 44px; display: flex; align-items: center; gap: 12px; }
+.mn-top-icons { display: flex; gap: 20px; }
+.mn-home { display: grid; gap: 20px; padding: 4px 16px 24px; }
+.mn-photo { width: 100%; height: auto; aspect-ratio: 1698 / 926; object-fit: cover; border-radius: var(--mn-radius-surface); background: var(--mn-panel); }
+.mn-home-name { display: grid; gap: 2px; margin-top: -4px; }
+.mn-agent { display: flex; align-items: center; gap: 12px; }
+.mn-agent img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.mn-parts { padding: 6px 20px; }
+.mn-parts li { display: flex; align-items: center; gap: 16px; padding: 13px 0; }
+.mn-parts li + li { border-top: 1px solid var(--mn-divider); }
+.mn-part-mark { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--mn-panel); color: var(--mn-text-soft); font-weight: 500; }
+.mn-parts li > span:nth-child(2) { flex: 1; }
+.mn-parts .is-done .mn-part-mark { color: var(--mn-text); }
+.mn-parts .is-now .mn-part-mark { background: var(--mn-action); color: var(--mn-on-action); }
+
+/* ── A step: the bars stay put and the page scrolls between them ── */
+/* contain, so reaching the end doesn't start scrolling the case study. */
+.mn-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.mn-page { display: grid; gap: 24px; padding: 24px 16px 32px; }
+.mn-page.is-loader { padding-top: 72px; }
+.mn-title { display: grid; gap: 8px; }
+.mn-title .mn-32 { text-wrap: balance; }
+.mn-title .mn-soft { text-wrap: pretty; }
+
+/* Copper here too, the one place it isn't asking for attention. It's the same
+   in Screening's application. */
+.mn-progress { flex: none; padding: 8px 16px 0; }
+.mn-progress-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.mn-progress-bars span { height: 3px; background: var(--mn-divider-strong); overflow: hidden; }
+.mn-progress-bars span::before { content: ""; display: block; height: 100%; background: var(--mn-attention); transform: scaleX(var(--filled)); transform-origin: 0 50%; }
+.mn-progress p { display: flex; justify-content: space-between; padding-top: 8px; font-weight: 500; }
+.mn-progress p .mn-soft { font-weight: 400; }
+
+/* ── Forms ── */
+.mn-fields { display: grid; gap: 16px; }
+.mn-field { display: grid; gap: 6px; }
+.mn-field label, .mn-choice legend { font-weight: 500; }
+.mn-field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mn-input-wrap { position: relative; }
+.mn-input-wrap svg { position: absolute; top: 14px; right: 14px; color: var(--mn-text-soft); pointer-events: none; }
+.mn .mn-input {
+  width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--mn-icon); border-radius: var(--mn-radius-field);
+  background: var(--mn-canvas); appearance: none; text-overflow: ellipsis;
+}
+.mn .mn-input::placeholder { color: var(--mn-text-soft); opacity: 1; }
+.mn .mn-input:focus { outline: 2px solid var(--mn-action); outline-offset: -1px; }
+.mn .mn-input:disabled { background: var(--mn-container); border-color: var(--mn-divider-strong); }
+@keyframes mn-fill { from { color: transparent; } 35% { color: var(--mn-text); background-color: var(--mn-panel); } }
+.mn-input.is-filled { animation: mn-fill 520ms ease calc(var(--i) * 55ms) backwards; }
+
+.mn-choice legend { padding-bottom: 6px; }
+.mn-choice > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mn-choice label { position: relative; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; border-radius: var(--mn-radius-field); box-shadow: inset 0 0 0 1px var(--mn-icon); cursor: pointer; }
+.mn-choice label:has(:checked) { box-shadow: inset 0 0 0 2px var(--mn-action); font-weight: 500; }
+.mn-choice label:has(:focus-visible) { outline: 2px solid var(--mn-action); outline-offset: 2px; }
+.mn-choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
+.mn-radio { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--mn-icon); }
+.mn-radio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mn-action); transform: scale(0.4); opacity: 0; transition: transform 180ms var(--ease-enter), opacity 120ms ease; }
+:is(:checked + .mn-radio, .is-chosen > .mn-radio) { box-shadow: inset 0 0 0 1.5px var(--mn-action); }
+:is(:checked + .mn-radio, .is-chosen > .mn-radio)::before { transform: none; opacity: 1; }
+
+.mn-check { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; cursor: pointer; }
+.mn-check input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
+.mn-check-box { display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 6px; background: var(--mn-canvas); box-shadow: inset 0 0 0 1.5px var(--mn-icon); color: transparent; transition: background-color 150ms ease; }
+.mn-check-box svg { width: 16px; height: 16px; }
+.mn-check input:checked + .mn-check-box { background: var(--mn-action); box-shadow: none; color: var(--mn-on-action); }
+.mn-check input:focus-visible + .mn-check-box { outline: 2px solid var(--mn-action); outline-offset: 2px; }
+.mn-check-text { display: grid; gap: 4px; }
+
+/* Opens to whatever its content needs, so adding a pet needs no measuring. */
+.mn-reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 320ms var(--ease-enter), opacity 200ms ease; }
+.mn-reveal.is-open { grid-template-rows: 1fr; opacity: 1; }
+/* Room for the focus ring, which the clip would cut at the sides. */
+.mn-reveal > div { min-height: 0; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
+
+/* ── Who will live here ── */
+.mn-question { display: grid; gap: 14px; }
+.mn-question + .mn-question { padding-top: 24px; border-top: 1px solid var(--mn-divider); }
+/* The grid's gap would show under a closed answer. */
+.mn-question > .mn-reveal { margin-top: -14px; }
+.mn-reveal .mn-entries { padding-top: 20px; }
+.mn-reveal .mn-button { margin-bottom: 4px; }
+.mn-entry { display: grid; gap: 14px; padding-bottom: 20px; }
+.mn-entry + .mn-entry { padding-top: 16px; border-top: 1px solid var(--mn-divider); }
+.mn-entry-head { display: flex; align-items: center; justify-content: space-between; }
+.mn-count { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 6px; }
+.mn-count-buttons { display: flex; align-items: center; gap: 4px; flex: none; }
+.mn-count-buttons > span { width: 28px; text-align: center; }
+
+/* ── Cards of answers and reports ── */
+.mn-page > .mn-card + .mn-card { margin-top: -8px; }
+.mn-check-card { padding: 16px 20px 8px; }
+.mn-card-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; }
+.mn-rows > * { border-top: 1px solid var(--mn-divider); padding: 13px 0; }
+.mn-rows dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.mn-rows dt { color: var(--mn-text-soft); }
+.mn-rows dd span { display: block; overflow-wrap: anywhere; }
+.mn-row-edit { display: flex; justify-content: space-between; }
+.mn-check-card > .mn-button { margin: 14px 0 12px; }
+.mn-done-mark { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--mn-action); color: var(--mn-on-action); }
+.mn-done-mark svg { width: 12px; height: 12px; }
+
+/* ── Confirm and pay ── */
+.mn .mn-total { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 0 10px; border-radius: 4px; }
+.mn-total > :first-child { flex: 1; }
+.mn-total svg { transition: transform 200ms var(--ease-enter); }
+.mn-total[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mn-lines { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--mn-divider); }
+.mn-lines p { display: flex; justify-content: space-between; }
+.mn-lines p[hidden] { display: none; }
+.mn-fields > .mn-check { margin: -8px 0; }
+.mn-field + .mn-check { margin-bottom: -10px; }
+.mn .mn-wallet { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: var(--mn-radius-field); box-shadow: inset 0 0 0 1px var(--mn-icon); }
+.mn .mn-wallet.is-chosen { box-shadow: inset 0 0 0 2px var(--mn-action); }
+.mn-wallet-text { display: grid; flex: 1; }
+.mn-secure { display: flex; align-items: center; gap: 8px; }
+
+.mn-sheet-root { position: absolute; inset: 0; z-index: 3; overflow: hidden; visibility: hidden; transition: visibility 280ms; }
+.mn-sheet-root.is-open { visibility: visible; transition-duration: 0s; }
+.mn-sheet-backdrop { position: absolute; inset: 0; background: rgb(17 18 17 / 0.4); opacity: 0; transition: opacity 200ms ease; }
+.mn-sheet { position: absolute; inset: auto 0 0; display: grid; gap: 16px; padding: 24px 16px 32px; border-radius: 28px 28px 0 0; background: var(--mn-canvas); transform: translateY(100%); transition: transform 280ms var(--ease-enter); }
+.mn-sheet-options { display: grid; gap: 8px; }
+.is-open > .mn-sheet-backdrop { opacity: 1; }
+.is-open > .mn-sheet { transform: none; }
+
+/* ── Preparing your reports ── */
+.mn-stages { padding: 4px 20px; }
+.mn-stages li { display: flex; align-items: center; gap: 14px; padding: 16px 0; }
+.mn-stages li + li { border-top: 1px solid var(--mn-divider); }
+.mn-stages li > :nth-child(2) { flex: 1; }
+.mn-stages .is-next > :nth-child(2) { color: var(--mn-text-soft); }
+.mn-stage-mark { display: grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; }
+.is-now > .mn-stage-mark { animation: mn-turn 1.1s linear infinite; }
+.is-done > .mn-stage-mark { background: var(--mn-action); color: var(--mn-on-action); }
+.is-done > .mn-stage-mark svg { width: 12px; height: 12px; }
+@keyframes mn-turn { to { transform: rotate(1turn); } }
+
+/* ── Messages, and the row that just moved to Sent ── */
+.mn-toast {
+  position: absolute; z-index: 2; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 8px 4px 16px; border-radius: 20px;
+  background: var(--mn-canvas); box-shadow: 0 0 0 1px var(--mn-divider), 0 12px 32px rgb(20 35 30 / 0.16); font-weight: 500;
+  opacity: 0; transform: translateY(-130%); transition: opacity 280ms var(--ease-enter), transform 280ms var(--ease-enter);
+}
+.mn-toast.is-visible { opacity: 1; transform: none; }
+.mn-toast span { flex: 1; }
+.mn .mn-toast button { display: grid; place-items: center; width: 44px; height: 44px; }
+.mn-row.is-new { animation: mn-arrive 500ms var(--ease-enter) both; }
+@keyframes mn-arrive { from { opacity: 0; translate: 0 12px; } }

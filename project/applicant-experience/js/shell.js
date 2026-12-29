@@ -71,36 +71,11 @@ function wireReveal() {
         // actually finishes removes that side effect without touching
         // the (already-settled) visual position.
         el.addEventListener('transitionend', () => { el.style.transform = 'none'; }, { once: true });
-        // The thesis collage plays its own build-in, kept on a separate
-        // is-visible flag (not the wrap's) so the replay button below it
-        // can re-trigger just the phones without re-fading this headline/
-        // body copy — but it should still fire at the same moment the rest
-        // of the section does, so it piggybacks on this same observer
-        // instead of running a second one.
-        const collage = el.querySelector('.thesis-collage');
-        if (collage) collage.classList.add('is-visible');
         observer.unobserve(el);
       }
     });
   }, { threshold: 0.2 });
   targets.forEach(t => observer.observe(t));
-}
-
-/* ── Thesis collage replay ────────────────────────────────────────────── */
-function wireCollageReplay() {
-  const collage = document.querySelector('.thesis-collage');
-  const button = document.querySelector('.collage-replay');
-  if (!collage || !button) return;
-
-  if (shellReducedMotion) return;
-
-  button.addEventListener('click', () => {
-    collage.classList.remove('is-visible');
-    // Wait out the fade-out (1.4s, matches the transition duration in
-    // styles.css) before fading back in — re-adding is-visible right away
-    // just reverses the barely-started fade instead of letting it finish.
-    setTimeout(() => { collage.classList.add('is-visible'); }, 1400);
-  });
 }
 
 /* ── V1 sheet — full-screen takeover of the original RentSpree screens,
@@ -189,6 +164,9 @@ function wireKeyboardNav() {
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Space presses a focused button (Reset, the pill). Without this
+    // it jumped a section instead and the button did nothing.
+    if (e.key === ' ' && e.target.closest('button')) return;
     // A live phone owns the keyboard — arrow keys/spacebar scroll its own
     // screen and number keys are just card content, not section jumps.
     if (document.querySelector('.phone-frame.is-live')) return;
@@ -212,10 +190,24 @@ function wireKeyboardNav() {
   });
 }
 
+/* The Design system link leaves on the way down, so only Back floats over the work,
+   and returns on the way up. A few pixels either way don't count, so it never
+   flickers. Copied from the Screening case study's SiteBar.tsx. */
+function wirePagesPill() {
+  const pill = document.querySelector('.cs-pages');
+  let last = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 80 && Math.abs(y - last) < 8) return;
+    pill.toggleAttribute('data-away', y > 80 && y > last);
+    last = y;
+  }, { passive: true });
+}
+
 function initShell() {
+  wirePagesPill();
   wireSectionTracking();
   wireReveal();
-  wireCollageReplay();
   wirePillNav();
   wireKeyboardNav();
   wireV1Sheet();
