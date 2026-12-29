@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="css/styles.css?v=20261228b" />
 <link rel="stylesheet" href="css/mineral.css?v=20261228b" />
 <link rel="stylesheet" href="css/header.css?v=20261228b" />
-<link rel="stylesheet" href="css/page.css?v=20261229b" />
+<link rel="stylesheet" href="css/page.css?v=20261229c" />
   <!-- Visitor counts (Umami Cloud), the same tag as v2's app/index.html;
        change one, change all four. See the note there. A separate copy:
        these plain HTML pages can't share that file. Unlike it, no
@@ -95,43 +95,56 @@
     <div class="wrap reveal">
       <div class="intro">
         <div class="intro-text">
-          <h2 class="intro-title">A clearer path from application to submission.</h2>
-          <p class="intro-lede">Rental applications ask people to gather personal information, pay for screening reports, and send sensitive details to an agent. RentSpree&rsquo;s previous experience made it difficult to track progress, catch mistakes, and know when the application was actually submitted.</p>
-          <p class="intro-lede">The redesign focused on making those moments clear: helping applicants resume their work, review their details before reports were generated, and understand the difference between paying and submitting. Improving completion also supports a core part of RentSpree&rsquo;s business.</p>
+          <h2 class="intro-title">A critical part of RentSpree&rsquo;s business.</h2>
+          <p class="intro-lede">Rental applications account for most of RentSpree&rsquo;s transactions and revenue. Most applicants complete them on their phones, often over several sittings.</p>
+          <p class="intro-lede">The existing experience made it difficult to pick up where they left off, correct mistakes and know when their application had actually been submitted.</p>
+          <p class="intro-lede">I led the redesign of the applicant experience as part of Screening 3.0, rethinking how people move through the application, review their information and pay for screening reports.</p>
           <dl class="intro-facts">
-            <div><dt>Role</dt><dd>I led design for the project and built a working prototype with RentSpree&rsquo;s design system and Claude Code so Product, Design, and Engineering could review the complete flow together.</dd></div>
-            <div><dt>Status</dt><dd>The 3.0 redesign launches in 2027. We&rsquo;ll track total completion, completion after payment, and refund requests.</dd></div>
+            <div><dt>Role</dt><dd>Staff Product Designer</dd><dd>End-to-end design lead</dd></div>
+            <div><dt>Scope</dt><dd>Application flow, progress, review and payment</dd></div>
+            <div><dt>Status</dt><dd>Planned launch &middot; 2027</dd></div>
           </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 3 · DIAGNOSIS ══════════════════════════════════════════════════ -->
+  <!-- ═══ 3 · DIAGNOSIS ══════════════════════════════════════════════════
+       Opens on the earlier payment experiment, the reason for everything after
+       it, so the Payment section doesn't tell it again. The head is the arcs'
+       own (.arc-head), then the three problems, one for each arc below. -->
   <section id="diagnosis" class="chapter">
     <div class="wrap reveal">
-      <p class="chapter-name"><span class="chapter-number">3</span>Problems</p>
-      <h2 class="display section-headline">Where applications break down.</h2>
+      <div class="arc-block">
+        <header class="arc-head">
+          <p class="chapter-name"><span class="chapter-number">3</span>Problems</p>
+          <h2 class="arc-title">More payments didn&rsquo;t mean more completed applications.</h2>
+          <div class="arc-ledes">
+            <p class="arc-lede">An earlier experiment moved payment to the beginning of the application. More applicants paid, but people were still dropping off and refund requests increased.</p>
+            <p class="arc-lede">That raised a broader question. How could we help more applicants finish the entire process, from starting an application to sharing it with an agent?</p>
+          </div>
+        </header>
+      </div>
       <div class="diagnosis-list">
         <div class="diagnosis-item">
           <span class="num">01</span>
           <div>
             <h3>Progress was hard to follow.</h3>
-            <p>Applicants often stop to gather documents or confirm details, then come back later. The previous flow didn&rsquo;t show how much was left or where to resume.</p>
+            <p>Applicants often stopped to gather documents or confirm details. When they returned, it was difficult to see what was left or where to continue.</p>
           </div>
         </div>
         <div class="diagnosis-item">
           <span class="num">02</span>
           <div>
-            <h3>Errors surfaced after reports were generated.</h3>
-            <p>Some applicants found mistakes in details they had entered themselves only after their screening reports had been generated. The previous flow gave them no clear moment to check their own information first.</p>
+            <h3>Mistakes surfaced too late.</h3>
+            <p>Some applicants only discovered errors in their information after their screening reports had been generated.</p>
           </div>
         </div>
         <div class="diagnosis-item">
           <span class="num">03</span>
           <div>
-            <h3>Payment and submission were easy to confuse.</h3>
-            <p>Applicants couldn&rsquo;t tell when their application and reports had actually been sent to the agent. The experience could look finished while review and submission steps still remained.</p>
+            <h3>Payment felt like the final step.</h3>
+            <p>Applicants could pay for screening reports and leave without realizing they still needed to review and submit their application.</p>
           </div>
         </div>
       </div>
@@ -147,9 +160,10 @@
       <div class="arc-block">
         <header class="arc-head">
           <p class="chapter-name"><span class="chapter-number">4</span>Progress</p>
-          <h2 class="arc-title">Designed to be picked back up.</h2>
+          <h2 class="arc-title">Designed around multiple sittings.</h2>
           <div class="arc-ledes">
-            <p class="arc-lede">The overview makes completed and remaining sections visible, gives returning applicants a clear place to resume, and lets them edit completed sections directly.</p>
+            <p class="arc-lede">Applicants often need to track down a previous address, confirm their income or gather documents before they can finish. I designed the application around those interruptions.</p>
+            <p class="arc-lede">A persistent overview shows what&rsquo;s complete, what&rsquo;s left and where to continue.</p>
           </div>
         </header>
         <div class="arc-media">
@@ -158,9 +172,8 @@
                data-states='["Resumed","Not started"]'></div>
         </div>
         <ul class="arc-notes">
-          <li><h3>Done, editable, and next</h3><p>A completed section shows a check and an Edit action, so fixing an answer never means walking back through the flow. The current section keeps its number, so what comes next stays clear.</p></li>
-          <li><h3>Continue, not start over</h3><p>Start application becomes Continue when someone returns.</p></li>
-          <li><h3>Know who receives it</h3><p>The agent receiving the application is named at the top. Applicants are sharing sensitive financial information, so they should know who will receive it.</p></li>
+          <li><h3>Progress at a glance</h3><p>Applicants can return to the next unfinished section or edit a previous answer directly from the overview.</p></li>
+          <li><h3>Building trust from the start</h3><p>The property and receiving agent are identified upfront, so applicants know who they&rsquo;re sharing their personal information with.</p></li>
         </ul>
       </div>
       <div class="arc-block arc-block--flip">
@@ -169,7 +182,7 @@
                data-caption="Tap Yes to see the page expand without adding a section."></div>
         </div>
         <ul class="arc-notes">
-          <li><h3>Keeping progress predictable</h3><p>Conditional questions expand inline, so the overview keeps its four main sections. Additional adults receive their own application, and the optional count of occupants under 18 is used only for household size.</p></li>
+          <li><h3>Four predictable steps</h3><p>I organized the application into four consistent sections. Follow-up questions appear within each section, keeping the overall structure predictable as the application adapts to someone&rsquo;s circumstances.</p></li>
         </ul>
       </div>
     </div>
@@ -181,19 +194,18 @@
       <div class="arc-block">
         <header class="arc-head">
           <p class="chapter-name"><span class="chapter-number">5</span>Review</p>
-          <h2 class="arc-title">Catching errors before they cost money.</h2>
+          <h2 class="arc-title">A chance to review before paying.</h2>
           <div class="arc-ledes">
-            <p class="arc-lede">Support requests showed that some applicants discovered mistakes in their own information only after screening reports had been generated. Field validation could not catch every incorrect detail, so the redesigned flow adds a full review before payment starts the reports.</p>
+            <p class="arc-lede">A misspelled name or an outdated address can pass every validation rule. Support requests showed that some applicants only discovered these mistakes after their screening reports had been generated.</p>
+            <p class="arc-lede">I introduced a dedicated review step before payment, bringing the entire application together so applicants could check their information and correct individual answers before reports were ordered.</p>
           </div>
         </header>
         <div class="arc-media">
           <div class="phone-mount" data-screen="review"></div>
         </div>
         <ul class="arc-notes">
-          <li><h3>Small, specific mistakes</h3><p>A misspelled legal name, an outdated address, a transposed digit. The review helps applicants check what they entered; it can&rsquo;t resolve inaccuracies that originate in the reports themselves.</p></li>
-          <li><h3>Edit from the review</h3><p>Every section can be edited directly from the review page.</p></li>
-          <li><h3>Before the reports run</h3><p>Applicants can correct their details before payment triggers report generation.</p></li>
-          <li><h3>Name the recipient</h3><p>&ldquo;Check everything before it goes to Sarah. You can still edit.&rdquo; One line names who will receive the application and says there&rsquo;s still a chance to edit.</p></li>
+          <li><h3>Everything in one place</h3><p>Applicants can review the information they&rsquo;ve provided across the entire application and edit individual sections directly.</p></li>
+          <li><h3>Who receives the application</h3><p>The review page names the receiving agent and reminds applicants that they can still make changes.</p></li>
         </ul>
       </div>
     </div>
@@ -207,52 +219,63 @@
       <div class="arc-block arc-block--flip">
         <header class="arc-head">
           <p class="chapter-name"><span class="chapter-number">6</span>Payment</p>
-          <h2 class="arc-title">Making payment make sense.</h2>
+          <h2 class="arc-title">Separating payment from submission.</h2>
           <div class="arc-ledes">
-            <p class="arc-lede">An earlier version moved payment to the beginning. Payment conversion increased, but the change did not solve abandonment, and refund requests rose. Applicants could still mistake payment for completion.</p>
-            <p class="arc-lede">The redesigned flow separates the commitments: review application details, pay to generate reports, review those reports, then submit to the agent.</p>
+            <p class="arc-lede">Paying for screening reports can feel like the last step of a rental application. In reality, applicants still need to review their reports and send them to the agent.</p>
+            <p class="arc-lede">I moved payment after the application review and made each step explicit, giving applicants a clearer understanding of what they&rsquo;re paying for, what happens next and when their information is shared.</p>
           </div>
         </header>
         <div class="arc-media" id="payment-flow-layout">
           <div class="phone-mount" data-screen="payment"></div>
         </div>
         <ul class="arc-notes">
-          <li><h3>Review, then pay</h3><p>Payment comes after the application review. This step appears when the agent has the applicant pay.</p></li>
-          <li><h3>Paying isn&rsquo;t submitting</h3><p>The page says paying starts the reports, and that applicants will review them before sending the application to the agent.</p></li>
-          <li><h3>A clear total</h3><p>The total shows what the fee includes, including the optional reusable package.</p></li>
+          <li><h3>Review before payment</h3><p>Applicants can check their information before paying for the reports requested by the agent.</p></li>
+          <li><h3>What happens next</h3><p>The payment screen explains that paying starts the screening reports. Applicants will review them before sending their application to the agent.</p></li>
+          <li><h3>A transparent total</h3><p>Applicants can see what they&rsquo;re paying and how optional services affect the total.</p></li>
         </ul>
       </div>
     </div>
   </section>
 
   <!-- ═══ 7 · EVALUATION ═══════════════════════════════════════════════
-       The hypothesis as the headline, then a ruled row for each closing block,
-       the way the Screening case study ends (css/page.css). The hypothesis lived at the end of
-       the payment arc until 2026-11-11; it moved here so the page ends on
-       the bet and how it will be judged, in one piece. -->
+       The hypothesis as the headline, then ruled rows the way the Screening case
+       study ends (css/page.css): how the work was shared, then how it will be
+       judged, so the story closes on the measures. The last row is the way on to
+       Screening, in the treatment Screening uses for its link here. -->
   <section id="close">
     <div class="wrap reveal">
       <div class="closing-composite reveal">
         <div class="closing-copy">
           <div class="pull-moment closing-hypothesis">
             <p class="label pull-moment-eyebrow"><span class="chapter-number">7</span>Evaluation &middot; Hypothesis</p>
-            <p class="pull-moment-statement">If applicants understand what each step commits them to, fewer will mistake paying for submitting, and more will finish the application.</p>
+            <p class="pull-moment-statement">When applicants understand what&rsquo;s left to do, what they&rsquo;re paying for and when their information is shared, more of them will finish the application.</p>
           </div>
 
           <div class="closing-blocks">
             <div class="closing-block">
-              <h2 class="closing-title">How we&rsquo;ll evaluate the redesign</h2>
-              <p class="section-body">The 3.0 redesign launches in 2027. After launch, we&rsquo;ll track three measures. Total completion shows whether more applicants finish. Completion after payment shows whether people who pay go on to submit. Refund requests show whether applicants understood what they were paying for.</p>
+              <h2 class="closing-title">Prototyping the complete experience</h2>
+              <p class="section-body">I built a working prototype with Claude Code and RentSpree&rsquo;s design system so Product, Design and Engineering could review the connected experience together, including navigation, content and the transitions between review, payment and submission.</p>
             </div>
 
             <div class="closing-block">
-              <h2 class="closing-title">A working prototype for shared review</h2>
-              <p class="section-body">Using Claude Code and RentSpree&rsquo;s design system, I built the application as a working prototype instead of a series of static screens. Product, Design, and Engineering could move through the connected flow together and assess its content, navigation, and the transitions from review to payment to submission.</p>
+              <h2 class="closing-title">Measuring success beyond payment.</h2>
+              <div class="closing-text">
+                <p class="section-body">The redesign is planned to launch in 2027. The earlier payment experiment showed why we needed to evaluate the entire application journey.</p>
+                <p class="section-body">We&rsquo;ll track three measures.</p>
+              </div>
+              <dl class="closing-measures">
+                <div><dt>Application completion</dt><dd>How many applicants who start an application go on to submit it?</dd></div>
+                <div><dt>Post-payment completion</dt><dd>How many applicants who pay go on to submit their application?</dd></div>
+                <div><dt>Refund requests</dt><dd>Are fewer applicants requesting their money back?</dd></div>
+              </dl>
             </div>
 
-            <div class="closing-block">
-              <h2 class="closing-title">From applicant to tenant</h2>
-              <p class="section-body">A clearer application also gives agents and landlords better information to screen with. Beyond the application, there&rsquo;s a broader opportunity: if applicants choose to save a payment method, it could make deposits and rent easier after approval.</p>
+            <div class="closing-block closing-block--related">
+              <h2 class="closing-title">The agent&rsquo;s side of screening</h2>
+              <div class="closing-text">
+                <p class="section-body">See how the same redesign helps agents manage households, review screening reports and share applications with landlords.</p>
+                <p class="section-body"><a href="/project/screening/">Explore Screening 3.0</a></p>
+              </div>
             </div>
           </div>
         </div>
