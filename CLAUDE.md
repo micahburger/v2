@@ -280,6 +280,13 @@ working when v2 replaced it.
   phone, `css/page.css` the typefaces (Newsreader, Hanken Grotesk) and the
   closing section, `css/mineral.css` + `js/screens-mineral.js` the product
   screens. The phone height in header.css is shared with Screening's hero.
+  **Its opening builds in** (Micah, 2026-12-28), CSS only, in header.css: the
+  title reads whole in the middle, parts, and the phone rises into the gap
+  (about 2.2s). 600 to 999px, where the title sits over the phone, it lifts
+  instead; phones get a plain fade; reduced motion gets nothing. The phone is
+  drawn by header.js as soon as it's parsed and its room is reserved in CSS, so
+  it's there when its turn comes. GSAP was loaded from a CDN and never used, so
+  it's gone, as is js/app.js; the V1 sheet's image loads when it's opened.
 - **One case study system** (Micah, 2026-11-10): type, spacing and corners
   are `--cs-*` / `--radius-media|card|phone` tokens in `:root` (phone values
   in the 900px block), used by every case study rule and the homepage media.

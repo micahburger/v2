@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
-
 /* ============================================================================
    APPLICANTS — design tokens
 
@@ -80,6 +78,7 @@
   /* ── Motion — the shared curves (v2's EASE.enter / exit) ────────────── */
   --ease-enter: cubic-bezier(.22, 1, .36, 1);
   --ease-exit:  cubic-bezier(.4, 0, 1, 1);
+  --ease-large: cubic-bezier(.65, 0, .35, 1); /* moving across the page; v2's global.css */
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 250ms;

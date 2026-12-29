@@ -9,7 +9,6 @@
    scoped under .mn and uses --mn-* only. Hanken Grotesk 400 and 500 for all of
    it, titles included. Copper (--mn-attention) marks what needs attention.
    ============================================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap');
 
 .mn {
   --mn-canvas: #ffffff;

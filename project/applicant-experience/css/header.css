@@ -9,7 +9,6 @@
    tan(atan2()) pair turns a length into the plain number zoom needs, which not
    every browser can do by dividing. */
 .header-device {
-  --device-h: 720px;
   flex: none;
   width: 414px;
   height: 868px;
@@ -39,7 +38,8 @@
   .hero-line {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    column-gap: clamp(24px, 2.8vw, 48px);
+    --hero-gap: clamp(24px, 2.8vw, 48px);
+    column-gap: var(--hero-gap);
     align-items: center;
   }
   /* One heading across all three columns, with the phone in its gap. */
@@ -51,10 +51,16 @@
     font-size: clamp(32px, 3.6vw, 58px);
   }
   .cs-hero__title > :first-child { justify-self: end; max-width: 7.5em; text-align: right; }
-  .cs-hero__title > :last-child { grid-column: 3; align-self: center; max-width: 5em; }
+  .cs-hero__title > :last-child { grid-column: 3; align-self: center; justify-self: start; max-width: 5em; }
+  .cs-hero__title > * > * { display: block; }
   .hero-phone { grid-area: 1 / 2; }
   /* Screening's hero uses this size too (--tall in its editorial.css). */
-  .header-device { --device-h: clamp(580px, 100svh - 188px, 800px); }
+  .hero-line {
+    --device-h: clamp(580px, 100svh - 188px, 800px);
+    --device-w: min(var(--device-h) * 414 / 868, 100vw - 2 * var(--gutter));
+  }
+  /* The phone's room is kept before js/header.js draws it, so the title never jumps. */
+  .hero-phone { width: var(--device-w); aspect-ratio: 414 / 868; justify-self: center; }
 
   .hero-meta { display: flex; justify-content: space-between; gap: 24px;
     /* On the page's own column, and high enough to clear the section pill. */
@@ -82,6 +88,7 @@
     .cs-hero { padding-top: 32px; }
     .hero-line { grid-template-columns: minmax(0, 1fr); row-gap: 32px; align-content: center; }
     .cs-hero__title { grid-area: auto; display: block; font-size: clamp(32px, 6vw, 52px); text-align: center; }
+    .cs-hero__title > * > * { display: inline; }
     .hero-phone { grid-area: auto; }
     .intro-facts { margin-top: 24px; padding-top: 32px; border-top: 1px solid var(--page-rule); }
   }
@@ -94,8 +101,56 @@
   }
 }
 
-/* ── Entrance: Screening's, 500ms and a 16px rise, once. ── */
+/* ── Entrance, once, in CSS alone so it stays smooth while the page loads (Micah,
+   2026-12-28). The title is read first, whole, in the middle of the page. Then it
+   parts and the phone comes up into the gap. Only opacity and translate move, and
+   everything ends where the layout above puts it. Reduced motion: no entrance.
+
+     0     the title fades in
+     800   it parts, over 900
+     1450  the phone rises, as the last words leave its place
+     1700  the line under it   (all done at 2200) ── */
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-phone { from { opacity: 0; translate: 0 48px; } }
+
 @media (prefers-reduced-motion: no-preference) {
-  :is(.hero-line, .hero-meta) { animation: header-arrive 500ms var(--ease-enter) both; }
+  .cs-hero__title { animation: hero-fade 400ms var(--ease-enter) both; }
+  /* Phones: the same order as a plain fade, and quicker. */
+  .hero-phone { animation: hero-fade 500ms ease 150ms both; }
+  .hero-meta { animation: hero-fade 500ms ease 300ms both; }
 }
-@keyframes header-arrive { from { opacity: 0; translate: 0 16px; } }
+
+/* Tablets, where the title sits over the phone: it is read in the middle of the
+   space, then lifts to its place. */
+@media (min-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .cs-hero__title {
+    animation:
+      hero-fade 400ms var(--ease-enter) both,
+      hero-lift 900ms var(--ease-large) 800ms both;
+  }
+  .hero-phone { animation: hero-phone 750ms var(--ease-enter) 1450ms both; }
+  .hero-meta { animation: hero-fade 500ms ease 1700ms both; }
+}
+/* Half the phone and the gap over it. */
+@keyframes hero-lift { from { translate: 0 calc((var(--device-h) + 32px) / 2); } }
+
+/* Side by side: the halves start as one four-line title, the left over the right,
+   each centred on the phone's place (half its own width, the gap, half the phone).
+   They move apart first and level off after: both at once drove "applications"
+   through "easier to". Hence two properties, translate across and transform down. */
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .cs-hero__title { animation: hero-fade 400ms var(--ease-enter) both; }
+  .cs-hero__title > * { --part: calc(50% + var(--hero-gap) + var(--device-w) / 2); --level: -50%; }
+  .cs-hero__title > :last-child { --part: calc(-50% - var(--hero-gap) - var(--device-w) / 2); --level: 50%; }
+  .cs-hero__title > * {
+    animation:
+      hero-part 900ms var(--ease-large) 800ms both,
+      hero-level 650ms var(--ease-large) 1050ms both;
+  }
+  /* The shorter line of each half, centred under the longer: half the difference
+     between them, which only the font decides, so in em. */
+  .cs-hero__title > * > :last-child { --part: -0.43em; animation: hero-part 900ms var(--ease-large) 800ms both; }
+  .cs-hero__title > :last-child > :last-child { --part: 0.47em; }
+}
+@keyframes hero-part { from { translate: var(--part) 0; } }
+@keyframes hero-level { from { transform: translateY(var(--level)); } }

@@ -86,6 +86,9 @@ function wireReveal() {
 function openV1Sheet() {
   const sheet = document.getElementById('v1-sheet');
   if (!sheet) return;
+  // Fetched on the first opening: 400 KB that most visits never look at.
+  const image = sheet.querySelector('img[data-src]');
+  if (image) { image.src = image.dataset.src; image.removeAttribute('data-src'); }
   sheet.removeAttribute('inert');
   sheet.classList.add('is-open');
   document.body.style.overflow = 'hidden';
