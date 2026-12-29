@@ -23,6 +23,7 @@ export default function CaseShell({
   slug,
   name,
   title,
+  typeset,
   labKeys,
   lab,
   setLab,
@@ -33,6 +34,8 @@ export default function CaseShell({
   /** Short name, for the document title. */
   name: string;
   title: ReactNode;
+  /** The page's typefaces, when they aren't the site's (CaseStudy.typeset). */
+  typeset?: string;
   /** The lab rows this page offers; none, and there's no lab pill. */
   labKeys: LabKey[];
   lab: LabState;
@@ -62,7 +65,7 @@ export default function CaseShell({
   };
 
   return (
-    <div className="cs-page">
+    <div className="cs-page" data-typeset={typeset}>
       {/* A pill, not the name (Micah, 2026-11-08): it says what it does.
           Stands in until a proper case-study nav lets you jump between
           projects.

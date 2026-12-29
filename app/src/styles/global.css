@@ -2086,6 +2086,54 @@ p.cs-body {
   }
 }
 
+/* ---- the RentSpree type system (Micah, 2026-12-28) ----
+   The three RentSpree pages share one: this case study, the applicant
+   experience page (its css/page.css) and Screening (screening-case-study's
+   styles/theme.css, where the values come from: change one there first, then
+   here and in page.css). Newsreader for the headlines, Hanken Grotesk for
+   everything else. The other case studies stay in Poppins.
+
+   After the phone block above on purpose: these clamps already shrink for a
+   phone, and have to win over its fixed sizes. */
+.cs-page[data-typeset="rentspree"] {
+  --font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-headline: "Newsreader", Georgia, serif;
+  --type-title: clamp(34px, 3.66vw, 56px);
+  font-family: var(--font);
+  letter-spacing: 0;
+  /* Screening's Newsreader is a single cut with no optical sizes. This one
+     has them, and would switch to a thinner, tighter cut for headlines. */
+  font-optical-sizing: none;
+  /* Tightened tracking switches ligatures off, which leaves a gap after an f. */
+  font-feature-settings: "liga" 1;
+}
+
+/* Newsreader looks smaller than Poppins at the same size, so both headlines
+   step up. 400 only: it's the one weight loaded. */
+[data-typeset="rentspree"] .cs-hero__title {
+  font-family: var(--font-headline);
+  font-size: clamp(40px, 4.2vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+[data-typeset="rentspree"] .cs-chapter__title {
+  font-family: var(--font-headline);
+  font-size: var(--type-title);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+[data-typeset="rentspree"] .footer-signoff__ciao {
+  font-family: var(--font-headline);
+  font-weight: 400;
+}
+
+/* The Back button is the site's, in Poppins on every case study. */
+[data-typeset="rentspree"] .cs-home {
+  font-family: "Poppins", "Helvetica Neue", Arial, sans-serif;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .compare.is-settling .compare__after,
   .compare.is-settling .compare__handle {

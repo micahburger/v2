@@ -112,6 +112,9 @@ export type CaseStudy = {
   /** Short name, for the document title and links. */
   name: string;
   title: string;
+  /** Sets the page in another type system than the site's Poppins:
+   *  "rentspree" is the one Applicant experience and Screening share. */
+  typeset?: "rentspree";
   blocks: Block[];
 };
 
@@ -307,6 +310,7 @@ export const rentspree: CaseStudy = {
   slug: "rentspree",
   name: "RentSpree",
   title: "Recent product work at RentSpree",
+  typeset: "rentspree",
   blocks: [
     {
       kind: "chapter",

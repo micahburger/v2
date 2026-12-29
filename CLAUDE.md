@@ -254,7 +254,13 @@ working when v2 replaced it.
   blocks, each a rounded panel in the project's colour on the Night page.
   Panels rather than full-bleed grounds because stacked down one page the
   folio's light and dark chapters would break the lighting-mode rule.
-  Screens copied from the folio into `public/img/rentspree`. The
+  Screens copied from the folio into `public/img/rentspree`. Its type
+  is the RentSpree system, not Poppins (Micah, 2026-12-28): `typeset:
+  "rentspree"` in the data puts `data-typeset` on `.cs-page`, and
+  global.css sets Newsreader and Hanken Grotesk at Screening's sizes, so
+  this page, the applicant experience and Screening match. Values come
+  from Screening's `theme.css`; change one there, then in `page.css` and
+  global.css. The Back pill stays Poppins on all of them. The
   applicant chapter's CTA leads to the applicant experience page. The
   Outcomes lab pill only shows on studies with a results block.
 - **Applicant experience** (`/project/applicant-experience/`, moved in

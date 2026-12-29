@@ -31,6 +31,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
       slug={study.slug}
       name={study.name}
       title={study.title}
+      typeset={study.typeset}
       labKeys={hasLab ? CASE_LAB : []}
       lab={lab}
       setLab={setLab}
