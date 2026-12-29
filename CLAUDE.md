@@ -337,9 +337,8 @@ working when v2 replaced it.
 
 ## Placeholders still in
 
-- Rental application, 2026 folio and Corner Bodega media are screenshots
-  of those live sites; swap for real exports. `bodega-3` and `folio-4`
-  caught a mouse pointer.
+- Corner Bodega's media (parked) are screenshots of the live site; swap
+  for real exports. `bodega-3` caught a mouse pointer.
 - No logo exists for Tip or Skip or Hanson Digital; the card sets the name.
 - The live page's `Section-divider2.jpg` (above the contact block) isn't in
   ds-assets, so it's left out.

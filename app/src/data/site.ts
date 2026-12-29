@@ -29,11 +29,13 @@
 //   rockwell-1..4        Rockwell-Gallery, -3, -4, -5 (cropped from 4:3)
 //   aba-1..6             Aba-Gallery, ABA-1, -8, -10, -13, -6
 //   wwe-1..6             WWE-Gallery, WWE-1-1, -12, -10, -13, -9
-//   bodega-, folio-*
-//                        screenshots of those live sites (home page first,
-//                        then artist pages / case-study sections / folio
-//                        chapters), until real exports exist
-//   applicant-*          except these three (2026-12-28): Micah's own exports of
+//   bodega-*             screenshots of that live site (home page first, then
+//                        artist pages), until real exports exist
+//   rentspree-*          Micah's own exports (2026-12-28), 1920x1080 and used as
+//                        they came. They replaced folio-1..4, screenshots of
+//                        whole folio chapters whose text was too small to read
+//                        at this size and whose own dots sat above the row's.
+//   applicant-*          these three too (2026-12-28): Micah's own exports of
 //                        the Applicant experience screens in Mineral, 1920x1080
 //                        and used as they came. They replaced rental-hand and
 //                        rental-2 and -3, which showed the old design. New names,
@@ -86,9 +88,17 @@ export const featured: Featured[] = [
     // it; the Applicant experience row below is the long read on the first.
     id: "rentspree",
     name: "RentSpree",
-    rest: " Recent product work across the rental workflow, in four projects: the applicant experience, requesting an application, messaging and the Rental Assistant.",
+    rest: " Renting a home involves more than filling out an application. It’s a series of decisions, conversations, and handoffs between agents, landlords, and renters. I redesigned how those experiences connect, from the first invitation to screening and follow-up.",
     href: "/project/rentspree",
-    media: slides("folio", 4, "RentSpree product work"),
+    // Listed by hand so each slide can say what it shows.
+    media: {
+      kind: "carousel",
+      images: [
+        { src: "/img/rentspree-request.webp", alt: "Inviting a first applicant, beside a home’s list of applicants" },
+        { src: "/img/rentspree-messages.webp", alt: "The Messages inbox on a phone, beside a conversation with a lead and the home it’s about" },
+        { src: "/img/rentspree-assistant.png", alt: "The Rental Assistant asking how it can help, with three places to start" },
+      ],
+    },
   },
   {
     // Named for the page it opens (retitled 2026-11-10) and for the

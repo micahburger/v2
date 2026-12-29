@@ -129,7 +129,7 @@ function homeNodes(): Node[] {
         const name: Inline = row.href ? { text: row.name, href: row.href } : row.name;
         const group: Inline[] = row.group ? [...joinAnd(row.group.map((g) => ({ text: g.label, href: g.href }))), "."] : [];
         // On the page the name is set apart, so a row whose sentence starts
-        // fresh ("RentSpree Recent product work…") reads fine; in a plain
+        // fresh ("RentSpree Renting a home…") reads fine; in a plain
         // list it needs the colon. One that runs on ("Lattice is…") doesn't.
         const rest = /^\s*[A-Z]/.test(row.rest) ? `:${row.rest}` : row.rest;
         return [name, rest, ...group];
