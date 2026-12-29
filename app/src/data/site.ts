@@ -18,7 +18,10 @@
 //   logoquilt2024.png    ds-assets/logoquilt2024.png
 // Carousel sets, all 16:9, resized to 1400px wide. Each starts on the frame
 // the live page opens on (the -Gallery still), then the case-study screens:
-//   lattice-1..5         prtfolio images/9, 7, 4, 8, 6.jpg (live order)
+//   lattice-1, -3, -5    prtfolio images/9, 4, 6.jpg
+//   lattice-controls, -phones   Micah's own (2026-12-28), 1664x936 and used as
+//                        they came, in place of -2 and -4. New names, so
+//                        week-long image caches can't keep serving the old ones.
 //   opendoor-1..6        ds-assets/projectslideshow4, 5, 6, 2, 3, 9
 //   lincoln-1..5         Lincoln-Gallery, Lincoln13, 10, 14, 11-CaseStudy
 //   infinity-1..4        Carrier-Gallery, Infinity-Therm-9, then -10 and -6
@@ -127,7 +130,17 @@ export const featured: Featured[] = [
     name: "Lattice",
     rest: " is an interactive design explorer for shaping digital art direction. Mix typography, color, layout, spacing, and content to create live compositions, with a Creative Guide that explains the thinking behind each choice.",
     href: "https://lattice2026.micahburger.com/",
-    media: slides("lattice", 5, "Lattice"),
+    // Listed by hand so each slide can say what it shows.
+    media: {
+      kind: "carousel",
+      images: [
+        { src: "/img/lattice-1.jpg", alt: "The Lattice name over a faded grid of its layouts" },
+        { src: "/img/lattice-controls.jpg", alt: "Design Controls open on Atmosphere, seven color moods with Soft Clay picked, beside a sunlit wood and glass living room" },
+        { src: "/img/lattice-3.jpg", alt: "A dark editorial homepage, A Quiet Life. Well Made., made in Lattice" },
+        { src: "/img/lattice-phones.jpg", alt: "Two Lattice compositions on phones: a cream one in a serif and a dark green one in a sans" },
+        { src: "/img/lattice-5.jpg", alt: "One composition in two directions, light and dark green, beside the layout controls" },
+      ],
+    },
   },
   {
     id: "opendoor",
