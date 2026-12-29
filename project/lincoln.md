@@ -82,7 +82,7 @@ I led a junior designer in making the guide interactive, with its animations, ho
 
 - [Home](https://micahburger.com/): Micah Lindenberger, product designer. Case studies, prototypes and work history.
 - [RentSpree](https://micahburger.com/project/rentspree): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
-- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): RentSpree’s core business depends on renters finishing their applications. Yet renters weren’t always sure where they stood or whether their application had gone through. I redesigned the experience to give them a clearer sense of progress and more control over what they share.
 - [Opendoor](https://micahburger.com/project/opendoor): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
 - [Lincoln.com](https://micahburger.com/project/lincoln): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
 - [Infinity Thermostat](https://micahburger.com/project/infinity): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.

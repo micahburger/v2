@@ -25,7 +25,7 @@ RentSpree, Opendoor, Carrier, Comcast, American Bar Association, BBC News, Vanit
 ## Featured projects
 
 - [RentSpree](https://micahburger.com/project/rentspree): Recent product work across the rental workflow, in four projects: the applicant experience, requesting an application, messaging and the Rental Assistant.
-- [Applicant experience](https://micahburger.com/project/applicant-experience/): The full RentSpree case study on the rental application: four predictable steps, a review before reports are pulled, and payment moved after that review.
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): RentSpree’s core business depends on renters finishing their applications. Yet renters weren’t always sure where they stood or whether their application had gone through. I redesigned the experience to give them a clearer sense of progress and more control over what they share.
 - [Lattice](https://lattice2026.micahburger.com/) is an interactive design explorer for shaping digital art direction. Mix typography, color, layout, spacing, and content to create live compositions, with a Creative Guide that explains the thinking behind each choice.
 - [Opendoor](https://micahburger.com/project/opendoor) was adding ‘List with Opendoor’ alongside its cash offer. I led the redesign of the seller experience so sellers could compare the two options, understand their offer, and know what would happen next.
 - [Lincoln.com](https://micahburger.com/project/lincoln) needed a new way to introduce shoppers to Lincoln’s luxury lineup. I redesigned Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
