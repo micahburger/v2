@@ -18,4 +18,4 @@ Every page below is the Markdown version of a page on https://micahburger.com; d
 - Email: micahmicahdesign@gmail.com
 
 ## Optional
-- [Lattice](https://lattice2026.micahburger.com/): An interactive design explorer for shaping digital art direction. Mix typography, color, layout, spacing, and content to create live compositions, with a Creative Guide that explains the thinking behind each choice.
+- [Lattice](https://lattice2026.micahburger.com/): An experiment in digital art direction. I designed and built it to explore how subtle changes in typography, color, and layout can shift the character of a website. Try different combinations and discover why they work together.

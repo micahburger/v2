@@ -128,7 +128,7 @@ export const featured: Featured[] = [
   {
     id: "lattice",
     name: "Lattice",
-    rest: " is an interactive design explorer for shaping digital art direction. Mix typography, color, layout, spacing, and content to create live compositions, with a Creative Guide that explains the thinking behind each choice.",
+    rest: " is an experiment in digital art direction. I designed and built it to explore how subtle changes in typography, color, and layout can shift the character of a website. Try different combinations and discover why they work together.",
     href: "https://lattice2026.micahburger.com/",
     // Listed by hand so each slide can say what it shows.
     media: {
