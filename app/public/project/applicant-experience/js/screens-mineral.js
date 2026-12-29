@@ -378,7 +378,17 @@
     const number = field('Card number');
     const expires = field('Expiration', { placeholder: 'MM/YY' });
     const cvc = field('CVC');
-    [number, expires, cvc].forEach(f => f.input.setAttribute('inputmode', 'numeric'));
+    // Clicking fills in the sample card, but nothing can be typed. Chrome offers
+    // a visitor's own saved cards on anything that looks like a card form and
+    // ignores autocomplete="off" there; it leaves read-only fields alone. It also
+    // means a real card number has nowhere to go. The data- attributes ask
+    // 1Password and LastPass to do the same.
+    [number, expires, cvc].forEach(({ input }) => {
+      input.readOnly = true;
+      input.setAttribute('inputmode', 'none');
+      input.setAttribute('data-1p-ignore', '');
+      input.setAttribute('data-lpignore', 'true');
+    });
     fillOnFocus([[number, '4242 4242 4242 4242'], [expires, '12/29'], [cvc, '123']]);
 
     const walletNote = h('span', { class: 'mn-soft', text: 'Bank account, Apple Pay, Google Pay' });
