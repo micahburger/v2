@@ -78,7 +78,7 @@ We also designed light and dark modes, there for function, but also to give Infi
 ## Pages
 
 - [Home](https://micahburger.com/): Micah Lindenberger, product designer. Case studies, prototypes and work history.
-- [RentSpree](https://micahburger.com/project/rentspree): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [RentSpree](https://micahburger.com/project/rentspree): Renting a home is a series of decisions, conversations, and handoffs. I redesigned how those experiences connect, from the first invitation to screening and follow-up.
 - [Applicant experience](https://micahburger.com/project/applicant-experience/): RentSpree’s core business depends on renters finishing their applications. Yet renters weren’t always sure where they stood or whether their application had gone through. I redesigned the experience to give them a clearer sense of progress and more control over what they share.
 - [Opendoor](https://micahburger.com/project/opendoor): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
 - [Lincoln.com](https://micahburger.com/project/lincoln): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.

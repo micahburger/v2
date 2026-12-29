@@ -5,7 +5,7 @@
 Every page below is the Markdown version of a page on https://micahburger.com; drop the .md for the page itself. https://micahburger.com/llms-full.txt has all of them in one file.
 
 ## Case studies
-- [RentSpree](https://micahburger.com/project/rentspree.md): Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.
+- [RentSpree](https://micahburger.com/project/rentspree.md): Renting a home is a series of decisions, conversations, and handoffs. I redesigned how those experiences connect, from the first invitation to screening and follow-up.
 - [Opendoor](https://micahburger.com/project/opendoor.md): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
 - [Lincoln](https://micahburger.com/project/lincoln.md): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
 - [Infinity](https://micahburger.com/project/infinity.md): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.

@@ -41,7 +41,7 @@ export const SHARE_PAGES: Record<string, SharePage> = {
     path: "/project/rentspree",
     title: "RentSpree · Micah Lindenberger",
     description:
-      "Recent product work at RentSpree across the rental workflow: the applicant experience, requesting an application, messaging and the Rental Assistant.",
+      "Renting a home is a series of decisions, conversations, and handoffs. I redesigned how those experiences connect, from the first invitation to screening and follow-up.",
     image: "rentspree.jpg",
   },
   opendoor: {
