@@ -19,10 +19,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="css/styles.css?v=20261228live" />
+<link rel="stylesheet" href="css/styles.css?v=20261229a" />
 <link rel="stylesheet" href="css/mineral.css?v=20261228live" />
 <link rel="stylesheet" href="css/header.css?v=20261228live" />
-<link rel="stylesheet" href="css/page.css?v=20261228live2" />
+<link rel="stylesheet" href="css/page.css?v=20261229b" />
   <!-- Visitor counts (Umami Cloud), the same tag as v2's app/index.html;
        change one, change all four. See the note there. A separate copy:
        these plain HTML pages can't share that file. Unlike it, no
@@ -101,9 +101,9 @@
   </section>
 
   <!-- ═══ 3 · DIAGNOSIS ══════════════════════════════════════════════════ -->
-  <section id="diagnosis">
+  <section id="diagnosis" class="chapter">
     <div class="wrap reveal">
-      <p class="label eyebrow">The problem</p>
+      <p class="chapter-name"><span class="chapter-number">3</span>Problems</p>
       <h2 class="display section-headline">Where applications break down.</h2>
       <div class="diagnosis-list">
         <div class="diagnosis-item">
@@ -135,12 +135,15 @@
        Each arc: a head (title, one short lede), the live phone, and titled
        notes beside it (see .arc-block in styles.css). --flip puts the phone
        on the right so the page alternates. -->
-  <section id="arc-1">
+  <section id="arc-1" class="chapter">
     <div class="wrap reveal">
       <div class="arc-block">
         <header class="arc-head">
+          <p class="chapter-name"><span class="chapter-number">4</span>Progress</p>
           <h2 class="arc-title">Designed to be picked back up.</h2>
-          <p class="arc-lede">The overview makes completed and remaining sections visible, gives returning applicants a clear place to resume, and lets them edit completed sections directly.</p>
+          <div class="arc-ledes">
+            <p class="arc-lede">The overview makes completed and remaining sections visible, gives returning applicants a clear place to resume, and lets them edit completed sections directly.</p>
+          </div>
         </header>
         <div class="arc-media">
           <div class="phone-mount" data-screen="overview"
@@ -166,12 +169,15 @@
   </section>
 
   <!-- ═══ 5 · REVIEW ═════════════════════════════════════════════════════ -->
-  <section id="arc-2">
+  <section id="arc-2" class="chapter">
     <div class="wrap reveal">
       <div class="arc-block">
         <header class="arc-head">
+          <p class="chapter-name"><span class="chapter-number">5</span>Review</p>
           <h2 class="arc-title">Catching errors before they cost money.</h2>
-          <p class="arc-lede">Support requests showed that some applicants discovered mistakes in their own information only after screening reports had been generated. Field validation could not catch every incorrect detail, so the redesigned flow adds a full review before payment starts the reports.</p>
+          <div class="arc-ledes">
+            <p class="arc-lede">Support requests showed that some applicants discovered mistakes in their own information only after screening reports had been generated. Field validation could not catch every incorrect detail, so the redesigned flow adds a full review before payment starts the reports.</p>
+          </div>
         </header>
         <div class="arc-media">
           <div class="phone-mount" data-screen="review"></div>
@@ -189,13 +195,16 @@
   <!-- ═══ 6 · PAYMENT ════════════════════════════════════════════════════
        #payment-flow-layout is what js/payment-flow.js looks for to find
        this phone and hide its caption once it's been used. -->
-  <section id="arc-3">
+  <section id="arc-3" class="chapter">
     <div class="wrap reveal">
       <div class="arc-block arc-block--flip">
         <header class="arc-head">
+          <p class="chapter-name"><span class="chapter-number">6</span>Payment</p>
           <h2 class="arc-title">Making payment make sense.</h2>
-          <p class="arc-lede">An earlier version moved payment to the beginning. Payment conversion increased, but the change did not solve abandonment, and refund requests rose. Applicants could still mistake payment for completion.</p>
-          <p class="arc-lede">The redesigned flow separates the commitments: review application details, pay to generate reports, review those reports, then submit to the agent.</p>
+          <div class="arc-ledes">
+            <p class="arc-lede">An earlier version moved payment to the beginning. Payment conversion increased, but the change did not solve abandonment, and refund requests rose. Applicants could still mistake payment for completion.</p>
+            <p class="arc-lede">The redesigned flow separates the commitments: review application details, pay to generate reports, review those reports, then submit to the agent.</p>
+          </div>
         </header>
         <div class="arc-media" id="payment-flow-layout">
           <div class="phone-mount" data-screen="payment"></div>
@@ -333,7 +342,7 @@
   <script src="js/header.js?v=20261228live"></script>
   <script src="js/phone.js?v=20261228live"></script>
   <script src="js/payment-flow.js?v=20260821d"></script>
-  <script src="js/shell.js?v=20261228live2"></script>
+  <script src="js/shell.js?v=20261229a"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="js/app.js?v=20260821d"></script>

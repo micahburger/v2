@@ -42,7 +42,10 @@ function wireSectionTracking() {
       if (pillName) pillName.textContent = SECTIONS[idx].name;
       updateActiveJumpButton();
     });
-  }, { threshold: 0.5 });
+  // Whichever section crosses the middle of the window. It was half of the section
+  // in view, which a section taller than two windows can never reach, so the pill
+  // stayed on the last short one.
+  }, { rootMargin: '-50% 0px -50% 0px' });
 
   SECTIONS.forEach(s => { const el = sectionEl(s.id); if (el) observer.observe(el); });
 }
