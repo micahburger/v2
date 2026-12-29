@@ -18,7 +18,7 @@
 //   logoquilt2024.png    ds-assets/logoquilt2024.png
 // Carousel sets, all 16:9, resized to 1400px wide. Each starts on the frame
 // the live page opens on (the -Gallery still), then the case-study screens:
-//   lattice-1, -3, -5    prtfolio images/9, 4, 6.jpg
+//   lattice-1, -3        prtfolio images/9, 4.jpg
 //   lattice-controls, -phones   Micah's own (2026-12-28), 1664x936 and used as
 //                        they came, in place of -2 and -4. New names, so
 //                        week-long image caches can't keep serving the old ones.
@@ -138,7 +138,6 @@ export const featured: Featured[] = [
         { src: "/img/lattice-controls.jpg", alt: "Design Controls open on Atmosphere, seven color moods with Soft Clay picked, beside a sunlit wood and glass living room" },
         { src: "/img/lattice-3.jpg", alt: "A dark editorial homepage, A Quiet Life. Well Made., made in Lattice" },
         { src: "/img/lattice-phones.jpg", alt: "Two Lattice compositions on phones: a cream one in a serif and a dark green one in a sans" },
-        { src: "/img/lattice-5.jpg", alt: "One composition in two directions, light and dark green, beside the layout controls" },
       ],
     },
   },
