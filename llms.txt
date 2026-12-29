@@ -9,7 +9,7 @@ Every page below is the Markdown version of a page on https://micahburger.com; d
 - [Opendoor](https://micahburger.com/project/opendoor.md): I led the redesign of Opendoor’s seller experience so sellers could compare their options, understand their offer, and know what would happen next.
 - [Lincoln](https://micahburger.com/project/lincoln.md): I redesigned Lincoln’s Build and Price, one of the most visited parts of the site, so shoppers could configure and price their own Lincoln on any screen.
 - [Infinity](https://micahburger.com/project/infinity.md): The app and wall controller for Carrier’s Infinity smart home system, redesigned so homeowners could install, monitor and manage their system and their energy use.
-- [Applicant experience](https://micahburger.com/project/applicant-experience/): RentSpree’s core business depends on renters finishing their applications. Yet renters weren’t always sure where they stood or whether their application had gone through. I redesigned the experience to give them a clearer sense of progress and more control over what they share. (A web page; it has no Markdown version.)
+- [Applicant experience](https://micahburger.com/project/applicant-experience/): RentSpree’s core business depends on completed applications. But renters weren’t always sure what was left to do or whether their application had gone through. I redesigned the experience to make progress clear and give renters more control over what they share. (A web page; it has no Markdown version.)
 - [Archive](https://micahburger.com/project/archive.md): Earlier work for Collins Aerospace, WWE, the American Bar Association, BBC News and Rockwell Group.
 
 ## About

@@ -113,7 +113,7 @@ export const featured: Featured[] = [
     // page's css/, js/ and img/ links are relative to it.
     id: "applicant-experience",
     name: "Applicant experience",
-    rest: " RentSpree’s core business depends on renters finishing their applications. Yet renters weren’t always sure where they stood or whether their application had gone through. I redesigned the experience to give them a clearer sense of progress and more control over what they share.",
+    rest: " RentSpree’s core business depends on completed applications. But renters weren’t always sure what was left to do or whether their application had gone through. I redesigned the experience to make progress clear and give renters more control over what they share.",
     href: "/project/applicant-experience/",
     // Listed by hand so each slide can say what it shows.
     media: {
